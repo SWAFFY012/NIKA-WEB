@@ -58,9 +58,9 @@ export function GallerySection() {
                 loading="lazy"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1F1814]/80 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface-espresso)]/80 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
               <figcaption className="absolute bottom-0 inset-x-0 p-6 text-[#F6F1E9]">
-                <span className="inline-block text-xs text-[#C5A86E] mb-1">
+                <span className="inline-block text-xs text-[var(--accent-gold)] mb-1">
                   {work.category}
                 </span>
                 <p className="font-display text-2xl font-normal leading-snug">

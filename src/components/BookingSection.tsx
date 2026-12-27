@@ -118,7 +118,7 @@ export function BookingSection({
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="max-w-2xl mb-12">
-          <p className="text-sm font-medium text-[#C5A86E] mb-2">
+          <p className="text-sm font-medium text-[#e6ceaa] mb-2">
             Онлайн-запись без предоплаты
           </p>
           <h2 className="font-display text-4xl sm:text-5xl md:text-6xl leading-[1.03] font-normal">
@@ -134,7 +134,7 @@ export function BookingSection({
           >
             {submitted ? (
               <div className="py-8 text-center space-y-5">
-                <div className="w-14 h-14 mx-auto rounded-full bg-[#C5A86E]/20 text-[#C5A86E] flex items-center justify-center">
+                <div className="w-14 h-14 mx-auto rounded-full bg-[#e6ceaa]/20 text-[#e6ceaa] flex items-center justify-center">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <h3 className="font-display text-4xl font-normal">
@@ -174,7 +174,7 @@ export function BookingSection({
               <>
                 {/* Step 1: Category & Service */}
                 <div>
-                  <label className="block text-sm font-medium text-[#C5A86E] mb-3">
+                  <label className="block text-sm font-medium text-[#e6ceaa] mb-3">
                     1. Направление и услуга
                   </label>
                   <div className="flex flex-wrap gap-2 mb-4">
@@ -207,7 +207,7 @@ export function BookingSection({
                       );
                       if (found) onSelectService(found);
                     }}
-                    className="w-full rounded-2xl bg-[#270A0F] border border-white/20 px-4 py-3.5 text-sm sm:text-base text-[#F6F1E9] focus:outline-none focus:border-[#C5A86E]"
+                    className="w-full rounded-2xl bg-[#20372f] border border-white/20 px-4 py-3.5 text-sm sm:text-base text-[#F6F1E9] focus:outline-none focus:border-[#e6ceaa]"
                   >
                     {activeCategory.items.map((item) => (
                       <option key={item.id} value={item.id}>
@@ -219,7 +219,7 @@ export function BookingSection({
 
                 {/* Step 2: Date & Time */}
                 <div>
-                  <label className="block text-sm font-medium text-[#C5A86E] mb-3">
+                  <label className="block text-sm font-medium text-[#e6ceaa] mb-3">
                     2. Дата и время визита
                   </label>
                   <div className="flex gap-2 overflow-x-auto pb-2">
@@ -258,7 +258,7 @@ export function BookingSection({
                         className={cn(
                           "cursor-pointer py-2 rounded-xl text-xs sm:text-sm font-medium border transition-colors",
                           time === slot
-                            ? "bg-[#C5A86E] text-[#1F1814] border-[#C5A86E]"
+                            ? "bg-[#e6ceaa] text-[#172e28] border-[#e6ceaa]"
                             : "bg-white/5 text-[#F6F1E9]/85 border-white/15 hover:bg-white/10"
                         )}
                       >
@@ -270,7 +270,7 @@ export function BookingSection({
 
                 {/* Step 3: Contact */}
                 <div>
-                  <label className="block text-sm font-medium text-[#C5A86E] mb-3">
+                  <label className="block text-sm font-medium text-[#e6ceaa] mb-3">
                     3. Ваши контакты
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -280,7 +280,7 @@ export function BookingSection({
                       placeholder="Ваше имя"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full rounded-2xl bg-[#270A0F] border border-white/20 px-4 py-3.5 text-sm text-[#F6F1E9] placeholder:text-[#F6F1E9]/45 focus:outline-none focus:border-[#C5A86E]"
+                      className="w-full rounded-2xl bg-[#20372f] border border-white/20 px-4 py-3.5 text-sm text-[#F6F1E9] placeholder:text-[#F6F1E9]/45 focus:outline-none focus:border-[#e6ceaa]"
                     />
                     <input
                       type="tel"
@@ -288,7 +288,7 @@ export function BookingSection({
                       placeholder="+7 (999) 123-45-67"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full rounded-2xl bg-[#270A0F] border border-white/20 px-4 py-3.5 text-sm text-[#F6F1E9] placeholder:text-[#F6F1E9]/45 focus:outline-none focus:border-[#C5A86E]"
+                      className="w-full rounded-2xl bg-[#20372f] border border-white/20 px-4 py-3.5 text-sm text-[#F6F1E9] placeholder:text-[#F6F1E9]/45 focus:outline-none focus:border-[#e6ceaa]"
                     />
                   </div>
                   <input
@@ -296,7 +296,7 @@ export function BookingSection({
                     placeholder="Пожелания к мастеру или услуге (необязательно)"
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
-                    className="mt-3 w-full rounded-2xl bg-[#270A0F] border border-white/20 px-4 py-3.5 text-sm text-[#F6F1E9] placeholder:text-[#F6F1E9]/45 focus:outline-none focus:border-[#C5A86E]"
+                    className="mt-3 w-full rounded-2xl bg-[#20372f] border border-white/20 px-4 py-3.5 text-sm text-[#F6F1E9] placeholder:text-[#F6F1E9]/45 focus:outline-none focus:border-[#e6ceaa]"
                   />
                 </div>
 

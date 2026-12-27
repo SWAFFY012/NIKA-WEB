@@ -79,7 +79,7 @@ export function Navbar({ onBookClick }: { onBookClick: () => void }) {
             className={cn(
               "cursor-pointer inline-flex items-center gap-1.5 text-sm font-medium px-5 py-2.5 rounded-full transition-all duration-200",
               scrolled
-                ? "bg-[var(--surface-espresso)] text-[#F6F1E9] hover:bg-[#352922]"
+                ? "bg-[var(--surface-espresso)] text-[#F6F1E9] hover:bg-[#425e52]"
                 : "bg-[#F6F1E9] text-[var(--ink-primary)] hover:bg-white"
             )}
           >

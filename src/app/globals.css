@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --surface-cream: #F6F1E9;
-  --surface-sand: #EDE4D7;
-  --surface-espresso: #1F1814;
-  --surface-wine: #381016;
-  --ink-primary: #231B16;
-  --ink-muted: #6C5F56;
-  --accent-gold: #C5A86E;
-  --border-hairline: rgba(35, 27, 22, 0.12);
+  --surface-cream: #f6f1e9;
+  --surface-sand: #eae5da;
+  --surface-espresso: #20382f;
+  --surface-wine: #253f36;
+  --ink-primary: #213b33;
+  --ink-muted: #53685e;
+  --accent-gold: #e5ccaa;
+  --border-hairline: rgba(32, 56, 47, 0.12);
 }
 
 .font-display {
@@ -59,4 +59,15 @@
   .animate-marquee-right {
     animation: none;
   }
+}
+
+.sage,
+#prices,
+#booking {
+  color: #faf4e9;
+  background:
+    radial-gradient(ellipse 75% 100% at 108% 90%, #d7c7a361, transparent 70%),
+    radial-gradient(ellipse 60% 90% at -6% 96%, #98aa9585, transparent 75%),
+    radial-gradient(ellipse 48% 70% at 44% 34%, #86998857, transparent 95%),
+    linear-gradient(120deg, #223931, #33483f 43%, #1d302b 87%);
 }

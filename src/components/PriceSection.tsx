@@ -25,7 +25,7 @@ export function PriceSection({
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
-            <p className="text-sm font-medium text-[#C5A86E] mb-2">
+            <p className="text-sm font-medium text-[var(--accent-gold)] mb-2">
               Прозрачный прайс-лист
             </p>
             <h2 className="font-display text-4xl sm:text-5xl md:text-6xl leading-[1.03] font-normal">
@@ -55,7 +55,7 @@ export function PriceSection({
                       "text-xs px-1.5 py-0.5 rounded-full",
                       active
                         ? "bg-[var(--ink-primary)]/10 text-[var(--ink-primary)]"
-                        : "bg-white/10 text-[#C5A86E]"
+                        : "bg-white/10 text-[var(--accent-gold)]"
                     )}
                   >
                     {cat.items.length}
@@ -103,7 +103,7 @@ export function PriceSection({
                       {item.name}
                     </h4>
                     {item.popular && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[#C5A86E]/15 text-[#C5A86E] border border-[#C5A86E]/30">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-[var(--accent-gold)]/15 text-[var(--accent-gold)] border border-[var(--accent-gold)]/30">
                         <Sparkles className="w-3 h-3" />
                         Хит
                       </span>
@@ -122,7 +122,7 @@ export function PriceSection({
                     {item.duration}
                   </span>
 
-                  <span className="font-display text-2xl text-[#C5A86E] min-w-[96px] text-right">
+                  <span className="font-display text-2xl text-[var(--accent-gold)] min-w-[96px] text-right">
                     {item.priceLabel}
                   </span>
 

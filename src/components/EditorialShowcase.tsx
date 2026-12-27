@@ -59,14 +59,14 @@ export function EditorialShowcase({
                   className={cn(
                     "absolute inset-0 transition-opacity duration-500",
                     isActive
-                      ? "bg-gradient-to-t from-[#1F1814]/90 via-[#1F1814]/35 to-transparent"
-                      : "bg-gradient-to-t from-[#1F1814]/80 via-[#1F1814]/45 to-[#1F1814]/25"
+                      ? "bg-gradient-to-t from-[var(--surface-espresso)]/90 via-[var(--surface-espresso)]/35 to-transparent"
+                      : "bg-gradient-to-t from-[var(--surface-espresso)]/80 via-[var(--surface-espresso)]/45 to-[var(--surface-espresso)]/25"
                   )}
                 />
 
                 <div className="relative z-10 h-full p-6 sm:p-7 flex flex-col justify-between text-[#F6F1E9]">
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-xl text-[#C5A86E]">
+                    <span className="font-display text-xl text-[var(--accent-gold)]">
                       {dir.labelTop}
                     </span>
                     <span className="text-xs font-medium px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20">
@@ -96,7 +96,7 @@ export function EditorialShowcase({
                           e.stopPropagation();
                           onSelectCategory(dir.id);
                         }}
-                        className="mt-4 cursor-pointer inline-flex items-center gap-1.5 text-sm font-medium text-[#C5A86E] hover:text-white transition-colors"
+                        className="mt-4 cursor-pointer inline-flex items-center gap-1.5 text-sm font-medium text-[var(--accent-gold)] hover:text-white transition-colors"
                       >
                         <span>Открыть прайс направления</span>
                         <ArrowUpRight className="w-4 h-4" />
