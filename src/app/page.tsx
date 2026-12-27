@@ -21,7 +21,7 @@ export default function HomePage() {
 
   function scrollToSection(id: string) {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (el) el.scrollIntoView({ behavior: "auto" });
   }
 
   function handleSelectDirection(categoryId: string) {
@@ -51,7 +51,7 @@ export default function HomePage() {
         }}
         onPickService={handlePickService}
       />
-      <GallerySection />
+      <GallerySection onSelectCategory={handleSelectDirection} />
       <ReviewsMarquee />
       <BookingSection
         selectedCategoryId={activeCategoryId}

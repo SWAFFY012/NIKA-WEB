@@ -55,7 +55,7 @@ export function ContactsFooter({ onBookClick }: { onBookClick: () => void }) {
               <button
                 type="button"
                 onClick={onBookClick}
-                className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[var(--surface-espresso)] text-[#F6F1E9] px-6 py-3 text-sm font-medium hover:bg-[#352922] transition-colors"
+                className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[var(--surface-espresso)] text-[#F6F1E9] px-6 py-3 text-sm font-medium hover:bg-[#425e52] transition-colors"
               >
                 <span>Записаться онлайн</span>
                 <ArrowUpRight className="w-4 h-4" />

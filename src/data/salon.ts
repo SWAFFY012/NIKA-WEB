@@ -3,9 +3,6 @@ export interface ServiceItem {
   name: string;
   price: number;
   priceLabel: string;
-  duration: string;
-  description?: string;
-  popular?: boolean;
 }
 
 export interface ServiceCategory {
@@ -45,373 +42,140 @@ export const SALON_INFO = {
     "https://yandex.ru/map-widget/v1/?ll=37.467732%2C55.735787&mode=poi&poi%5Bpoint%5D=37.467732%2C55.735787&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D88537370719&z=16",
 };
 
-export const HERO_IMAGES = {
-  main: "https://sil-beauty.ru/media/f/images/6dUlYWSNrQI8Lowotxn3eAT9ay4.png",
-  secondary:
-    "https://sil-beauty.ru/media/f/images/HVZDNFYi7QgSDyf12zzriOCxHY.jpeg",
-  interior1:
-    "https://sil-beauty.ru/media/f/images/XI9aAu5S9nxp2OBfu6NCPSbYdw.jpg",
-  interior2:
-    "https://sil-beauty.ru/media/f/images/fwwnkNrYp6Uoudg7FaMQ9cfBz0.webp",
-};
-
-export const SHOWCASE_DIRECTIONS = [
+export const PHOTOS = [
+  { image: "/images/hair-art.jpg", title: "Мягкие волны", category: "Волосы" },
   {
-    id: "hair",
-    labelTop: "01",
-    labelBottom: "Волосы",
-    description:
-      "Женские, мужские и детские стрижки, сложные окрашивания, горячие ножницы и бережный уход для живого блеска.",
-    image:
-      "https://sil-beauty.ru/media/f/images/ubcYEWYzzHtwgAjaA4rAnnoycWE.jpeg",
-    priceFrom: "от 500 ₽",
+    image: "/images/nails-art.jpg",
+    title: "Натуральный нюд",
+    category: "Маникюр",
   },
   {
-    id: "nails",
-    labelTop: "02",
-    labelBottom: "Ногти",
-    description:
-      "Комбинированный и аппаратный маникюр, выравнивание базой, укрепление гелем, наращивание и эстетичный педикюр.",
-    image:
-      "https://sil-beauty.ru/media/f/images/gxoHc6OMr7ZAdCRCzofGwGFY.jpg",
-    priceFrom: "от 550 ₽",
-  },
-  {
-    id: "cosmetology",
-    labelTop: "03",
-    labelBottom: "Косметология",
-    description:
-      "Атравматичные чистки, деликатные пилинги, классический и буккальный массаж лица для свежести и тонуса.",
-    image:
-      "https://sil-beauty.ru/media/f/images/jrTrLjLrFDD4By5aHUFJZCsoHQ0.jpg",
-    priceFrom: "от 1 800 ₽",
-  },
-  {
-    id: "brows",
-    labelTop: "04",
-    labelBottom: "Брови и ресницы",
-    description:
-      "Архитектура и окрашивание бровей, долговременная укладка, уход за ресницами и комплексы в 4 руки.",
-    image:
-      "https://sil-beauty.ru/media/f/images/iIKq8cNsbqEQIn2SFcwvKBxn0c.jpg",
-    priceFrom: "от 700 ₽",
+    image: "/images/cosmetology-art.jpg",
+    title: "Естественное сияние",
+    category: "Брови и ресницы",
   },
 ];
 
-export const SERVICE_CATEGORIES: ServiceCategory[] = [
-  {
-    id: "hair",
-    title: "Парикмахерский зал",
-    shortTitle: "Волосы",
-    subtitle: "Стрижки, укладки, окрашивание и восстановление",
-    image:
-      "https://sil-beauty.ru/media/f/images/3xhP2co6irjp3UyWAoHZM3SqYeA.jpeg",
-    items: [
-      {
-        id: "hair-women",
-        name: "Женская стрижка",
-        price: 800,
-        priceLabel: "от 800 ₽",
-        duration: "60 мин",
-        description: "Мытьё головы, стрижка по форме и лёгкая укладка",
-        popular: true,
-      },
-      {
-        id: "hair-kare",
-        name: "Стрижка «Каре» / «Боб-каре» / «Каскад»",
-        price: 1000,
-        priceLabel: "от 1 000 ₽",
-        duration: "60–75 мин",
-        description: "Точная геометрия на средние и длинные волосы",
-        popular: true,
-      },
-      {
-        id: "hair-hot-scissors",
-        name: "Стрижка горячими ножницами",
-        price: 1500,
-        priceLabel: "от 1 500 ₽",
-        duration: "60 мин",
-        description: "Запаивание кончиков для защиты от сечения",
-      },
-      {
-        id: "hair-trim",
-        name: "Подравнивание волос одним срезом",
-        price: 500,
-        priceLabel: "от 500 ₽",
-        duration: "30 мин",
-      },
-      {
-        id: "hair-bangs",
-        name: "Оформление чёлки",
-        price: 300,
-        priceLabel: "300 ₽",
-        duration: "15 мин",
-      },
-      {
-        id: "hair-men",
-        name: "Мужская стрижка",
-        price: 600,
-        priceLabel: "от 600 ₽",
-        duration: "40 мин",
-        popular: true,
-      },
-      {
-        id: "hair-beard",
-        name: "Оформление бороды и усов",
-        price: 400,
-        priceLabel: "от 400 ₽",
-        duration: "25 мин",
-      },
-      {
-        id: "hair-kids",
-        name: "Детская стрижка",
-        price: 500,
-        priceLabel: "от 500 ₽",
-        duration: "30 мин",
-      },
-      {
-        id: "hair-styling",
-        name: "Укладка с мытьём головы",
-        price: 400,
-        priceLabel: "от 400 ₽",
-        duration: "40 мин",
-      },
-      {
-        id: "hair-color",
-        name: "Окрашивание / тонирование волос",
-        price: 2500,
-        priceLabel: "от 2 500 ₽",
-        duration: "120 мин",
-        description: "Подбор оттенка, бережное окрашивание и уход",
-        popular: true,
-      },
-    ],
-  },
-  {
-    id: "nails",
-    title: "Ногтевой сервис",
-    shortTitle: "Ногти",
-    subtitle: "Безупречный маникюр, педикюр и укрепление",
-    image:
-      "https://sil-beauty.ru/media/f/images/PS3mMNe61MUHbu9Sq59FFUaZzZA.jpg",
-    items: [
-      {
-        id: "nails-classic",
-        name: "Классический маникюр",
-        price: 550,
-        priceLabel: "550 ₽",
-        duration: "40 мин",
-      },
-      {
-        id: "nails-combi",
-        name: "Комбинированный маникюр",
-        price: 750,
-        priceLabel: "750 ₽",
-        duration: "45 мин",
-        popular: true,
-      },
-      {
-        id: "nails-hardware",
-        name: "Аппаратный маникюр",
-        price: 850,
-        priceLabel: "850 ₽",
-        duration: "50 мин",
-      },
-      {
-        id: "nails-gel",
-        name: "Маникюр + покрытие гель-лаком",
-        price: 2000,
-        priceLabel: "от 2 000 ₽",
-        duration: "90 мин",
-        description: "Выравнивание базой, чистая кутикула, стойкий глянец",
-        popular: true,
-      },
-      {
-        id: "nails-strengthen",
-        name: "Укрепление гелем / акриловой пудрой",
-        price: 2200,
-        priceLabel: "от 2 200 ₽",
-        duration: "100 мин",
-      },
-      {
-        id: "nails-extension",
-        name: "Наращивание ногтей",
-        price: 2800,
-        priceLabel: "от 2 800 ₽",
-        duration: "120 мин",
-      },
-      {
-        id: "nails-correction",
-        name: "Коррекция нарощенных ногтей",
-        price: 2400,
-        priceLabel: "от 2 400 ₽",
-        duration: "100 мин",
-      },
-      {
-        id: "nails-pedicure",
-        name: "Педикюр с покрытием гель-лаком",
-        price: 2200,
-        priceLabel: "от 2 200 ₽",
-        duration: "90 мин",
-        popular: true,
-      },
-      {
-        id: "nails-men",
-        name: "Мужской маникюр",
-        price: 850,
-        priceLabel: "от 850 ₽",
-        duration: "45 мин",
-      },
-      {
-        id: "nails-remove",
-        name: "Снятие старого покрытия",
-        price: 400,
-        priceLabel: "400–600 ₽",
-        duration: "20 мин",
-      },
-    ],
-  },
-  {
-    id: "cosmetology",
-    title: "Косметология и массаж",
-    shortTitle: "Косметология",
-    subtitle: "Уход за лицом, пилинги и скульптурный массаж",
-    image:
-      "https://sil-beauty.ru/media/f/images/Lsyod8BuIUjdiKZyl1vDmx699kU.jpg",
-    items: [
-      {
-        id: "cosmo-clean",
-        name: "Комбинированная чистка лица",
-        price: 2500,
-        priceLabel: "от 2 500 ₽",
-        duration: "75 мин",
-        popular: true,
-      },
-      {
-        id: "cosmo-peeling",
-        name: "Деликатный пилинг лица",
-        price: 1800,
-        priceLabel: "от 1 800 ₽",
-        duration: "45 мин",
-      },
-      {
-        id: "cosmo-massage-classic",
-        name: "Классический массаж лица",
-        price: 1900,
-        priceLabel: "от 1 900 ₽",
-        duration: "50 мин",
-        popular: true,
-      },
-      {
-        id: "cosmo-massage-buccal",
-        name: "Буккальный скульптурный массаж",
-        price: 2600,
-        priceLabel: "от 2 600 ₽",
-        duration: "60 мин",
-        description: "Глубокая проработка овала лица и снятие зажимов",
-      },
-      {
-        id: "cosmo-depilation",
-        name: "Депиляция (шугаринг / воск)",
-        price: 900,
-        priceLabel: "от 900 ₽",
-        duration: "30–60 мин",
-      },
-    ],
-  },
-  {
-    id: "brows",
-    title: "Брови, ресницы и комплексы",
-    shortTitle: "Брови и уход",
-    subtitle: "Выразительный взгляд и экономия времени в 4 руки",
-    image:
-      "https://sil-beauty.ru/media/f/images/bFTJjis7LF3R9ILhUGO6rkIRPc.jpg",
-    items: [
-      {
-        id: "brows-arch",
-        name: "Архитектура и окрашивание бровей",
-        price: 1100,
-        priceLabel: "от 1 100 ₽",
-        duration: "40 мин",
-        popular: true,
-      },
-      {
-        id: "brows-lamination",
-        name: "Долговременная укладка бровей",
-        price: 1600,
-        priceLabel: "от 1 600 ₽",
-        duration: "50 мин",
-      },
-      {
-        id: "lashes-tint",
-        name: "Окрашивание и уход за ресницами",
-        price: 700,
-        priceLabel: "от 700 ₽",
-        duration: "30 мин",
-      },
-      {
-        id: "complex-4hands",
-        name: "Комплекс в 4 руки (маникюр + педикюр)",
-        price: 4000,
-        priceLabel: "от 4 000 ₽",
-        duration: "100 мин",
-        description: "Одновременная работа двух мастеров — экономия 1,5 часов",
-        popular: true,
-      },
-      {
-        id: "piercing",
-        name: "Пирсинг (прокол ушей)",
-        price: 1200,
-        priceLabel: "от 1 200 ₽",
-        duration: "20 мин",
-      },
-    ],
-  },
-];
+function category(
+  id: string,
+  title: string,
+  shortTitle: string,
+  subtitle: string,
+  photo: number,
+  services: [string, number, "от"?][],
+): ServiceCategory {
+  return {
+    id,
+    title,
+    shortTitle,
+    subtitle,
+    image: PHOTOS[photo].image,
+    items: services.map(([name, price, prefix]) => ({
+      id: id + "-" + name,
+      name,
+      price,
+      priceLabel: (prefix ? "от " : "") + price.toLocaleString("ru-RU") + " ₽",
+    })),
+  };
+}
 
-export const GALLERY_WORKS = [
-  {
-    id: "w1",
-    title: "Сложное окрашивание и уход",
-    category: "Волосы",
-    image:
-      "https://sil-beauty.ru/media/f/images/ubcYEWYzzHtwgAjaA4rAnnoycWE.jpeg",
-  },
-  {
-    id: "w2",
-    title: "Нюдовый маникюр с укреплением",
-    category: "Ногти",
-    image:
-      "https://sil-beauty.ru/media/f/images/gxoHc6OMr7ZAdCRCzofGwGFY.jpg",
-  },
-  {
-    id: "w3",
-    title: "Ламинирование и архитектура бровей",
-    category: "Брови",
-    image:
-      "https://sil-beauty.ru/media/f/images/iIKq8cNsbqEQIn2SFcwvKBxn0c.jpg",
-  },
-  {
-    id: "w4",
-    title: "Эстетический уход за лицом",
-    category: "Косметология",
-    image:
-      "https://sil-beauty.ru/media/f/images/jrTrLjLrFDD4By5aHUFJZCsoHQ0.jpg",
-  },
-  {
-    id: "w5",
-    title: "Тонирование и мягкие волны",
-    category: "Волосы",
-    image:
-      "https://sil-beauty.ru/media/f/images/3xhP2co6irjp3UyWAoHZM3SqYeA.jpeg",
-  },
-  {
-    id: "w6",
-    title: "Эстетичный педикюр",
-    category: "Ногти",
-    image:
-      "https://sil-beauty.ru/media/f/images/PS3mMNe61MUHbu9Sq59FFUaZzZA.jpg",
-  },
+export const SERVICE_CATEGORIES = [
+  category(
+    "nails",
+    "Маникюр",
+    "Маникюр",
+    "Покрытие, укрепление и дизайн ногтей",
+    1,
+    [
+      ["Маникюр без покрытия", 900],
+      ["Маникюр с гель-лаком", 2400],
+      ["Маникюр с обычным лаком", 1200],
+      ["Снятие покрытия", 600],
+      ["Укрепление ногтей", 2800],
+      ["Наращивание ногтей", 3800],
+      ["Коррекция наращённых ногтей", 3200],
+      ["Ремонт одного ногтя", 500],
+      ["Дизайн ногтей", 400],
+      ["Френч", 400],
+      ["Уход для рук", 500],
+      ["Мужской маникюр", 1200],
+    ],
+  ),
+  category("pedicure", "Педикюр", "Педикюр", "Уход за стопами и ногтями", 1, [
+    ["Педикюр полный", 2400],
+    ["Педикюр пальчики", 1800],
+    ["Педикюр стопы", 1600],
+    ["Педикюр с покрытием", 2800],
+    ["Обработка стоп", 3000],
+    ["Обработка вросшего ногтя", 400],
+    ["Мужской педикюр", 3000],
+  ]),
+  category(
+    "brows",
+    "Брови и ресницы",
+    "Брови и ресницы",
+    "Коррекция, окрашивание и ламинирование",
+    2,
+    [
+      ["Коррекция бровей", 500],
+      ["Окрашивание бровей", 500],
+      ["Коррекция + окрашивание бровей", 1000],
+      ["Ламинирование бровей", 2000],
+      ["Долговременная укладка бровей", 2000],
+      ["Ламинирование ресниц", 2800],
+      ["Окрашивание ресниц", 500],
+      ["Наращивание ресниц классика", 3200],
+      ["Наращивание ресниц 2D", 3500],
+      ["Наращивание ресниц 3D", 3800],
+      ["Снятие наращённых ресниц", 500],
+    ],
+  ),
+  category(
+    "hair",
+    "Парикмахерские услуги",
+    "Волосы",
+    "Стрижки, укладки и окрашивание",
+    0,
+    [
+      ["Стрижка женская", 1300, "от"],
+      ["Стрижка мужская", 800, "от"],
+      ["Стрижка детская", 800, "от"],
+      ["Подравнивание кончиков", 1000],
+      ["Укладка волос", 1200, "от"],
+      ["Вечерняя укладка", 2500, "от"],
+      ["Причёска", 2500, "от"],
+      ["Окрашивание корней", 3200, "от"],
+      ["Окрашивание в один тон", 4000, "от"],
+      ["Сложное окрашивание", 9500, "от"],
+      ["Мелирование", 5000, "от"],
+      ["Тонирование", 4000, "от"],
+    ],
+  ),
+  category(
+    "makeup",
+    "Макияж",
+    "Макияж",
+    "От дневного до свадебного образа",
+    2,
+    [
+      ["Дневной макияж", 2300],
+      ["Вечерний макияж", 2800],
+      ["Свадебный макияж", 3000],
+      ["Экспресс-макияж", 2800],
+    ],
+  ),
+  category(
+    "depilation",
+    "Эпиляция и депиляция",
+    "Эпиляция и депиляция",
+    "Лицо и подмышки",
+    2,
+    [
+      ["Верхняя губа", 500],
+      ["Подбородок", 500],
+      ["Подмышки", 500],
+    ],
+  ),
 ];
 
 export const REVIEWS: ReviewItem[] = [
@@ -465,12 +229,15 @@ export const REVIEWS: ReviewItem[] = [
   },
 ];
 
-export const MARQUEE_ITEMS = [
-  "Женские и мужские стрижки",
-  "Сложное окрашивание",
-  "Маникюр и педикюр",
-  "Услуги в 4 руки",
-  "Косметология и массаж",
-  "Архитектура бровей",
-  "Рейтинг 5.0 на Яндекс Картах",
-];
+export const WORKS = [
+  ["36", "Молочный мрамор с золотом"],
+  ["42", "Розовый глянец"],
+  ["38", "Бордовый френч"],
+  ["34", "Золотая вуаль"],
+  ["43", "Персиковый нюд"],
+  ["45", "Синий с цветочным узором"],
+  ["40", "Нежный розовый"],
+].map(([suffix, title]) => ({
+  title,
+  image: `/images/IMAGE 2026-12-27 20_14_${suffix}.jpg`,
+}));
