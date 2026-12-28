@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./fonts.css";
 import "./globals.css";
+import "./studio.css";
 
 export const metadata: Metadata = {
   title: "Ника — салон красоты на Кастанаевской | Онлайн-запись",

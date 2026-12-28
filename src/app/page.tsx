@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { SERVICE_CATEGORIES, ServiceItem } from "@/data/salon";
-import { Navbar } from "@/components/Navbar";
+import { About } from "@/components/EditorialShowcase";
 import { Hero } from "@/components/Hero";
 import { EditorialShowcase } from "@/components/EditorialShowcase";
 import { PriceSection } from "@/components/PriceSection";
@@ -39,7 +39,6 @@ export default function HomePage() {
 
   return (
     <main>
-      <Navbar onBookClick={() => scrollToSection("booking")} />
       <Hero onBookClick={() => scrollToSection("booking")} />
       <EditorialShowcase onSelectCategory={handleSelectDirection} />
       <PriceSection
@@ -51,6 +50,7 @@ export default function HomePage() {
         }}
         onPickService={handlePickService}
       />
+      <About />
       <GallerySection onChoose={handleSelectDirection} />
       <ReviewsMarquee />
       <BookingSection

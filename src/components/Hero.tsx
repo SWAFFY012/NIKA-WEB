@@ -1,115 +1,91 @@
 "use client";
+import { useEffect, useState } from "react";
+import { Menu, X, Phone } from "lucide-react";
+import { SALON_INFO as salon } from "@/data/salon";
 
-import Image from "next/image";
-import { useRef, useState } from "react";
-import {
-  ArrowDown,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  MapPin,
-  Star,
-} from "lucide-react";
-import { MARQUEE_ITEMS, SALON_INFO } from "@/data/salon";
-
-const slides = [
-  ["hair", "Укладка волос"],
-  ["cosmetology", "Уход за лицом"],
-  ["nails", "Маникюр"],
+const links = [
+  ["benefits", "Преимущества"],
+  ["services", "Услуги"],
+  ["about", "О нас"],
+  ["works", "Работы"],
+  ["reviews", "Отзывы"],
+  ["contacts", "Контакты"],
 ];
-
 export function Hero({ onBookClick }: { onBookClick: () => void }) {
-  const [index, setIndex] = useState(0);
-  const start = useRef(0);
-  function step(delta: number) {
-    setIndex((i) => (i + delta + slides.length) % slides.length);
-  }
-
+  const [open, setOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
+  useEffect(() => {
+    const update = () => setSolid(window.scrollY > 40);
+    const close = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    update();
+    window.addEventListener("scroll", update);
+    window.addEventListener("keydown", close);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("keydown", close);
+    };
+  }, []);
   return (
-    <section className="cover" aria-label="Салон красоты Ника">
-      <div
-        className="portrait"
-        onTouchStart={(e) => (start.current = e.touches[0].clientX)}
-        onTouchEnd={(e) => {
-          const distance = start.current - e.changedTouches[0].clientX;
-          if (Math.abs(distance) > 55) step(Math.sign(distance));
-        }}
-      >
-        {slides.map(([id, label], i) => (
-          <Image
-            key={id}
-            fill
-            src={`/images/${id}-art.jpg`}
-            alt={label}
-            aria-hidden={i !== index}
-            className={index === i ? "current" : ""}
-            loading={i === 0 ? "eager" : "lazy"}
-            fetchPriority={i === 0 ? "high" : "auto"}
-          />
-        ))}
-      </div>
-      <div className="frame coverBody">
-        <a href="#contacts" className="location">
-          <MapPin size={16} /> Москва, м. Пионерская
-        </a>
-        <h1 className="font-display">
-          Красота
-          <br />
-          <em>в деталях</em>
-        </h1>
-        <p>
-          Камерный салон красоты на Кастанаевской.
-          <br />
-          Стрижки, окрашивание, маникюр и уход за лицом.
-        </p>
-        <div className="coverActions">
-          <button onClick={onBookClick}>
-            Записаться онлайн <ArrowUpRight size={19} />
-          </button>
-          <a href="#prices">
-            Услуги и цены <ArrowDown size={16} />
+    <>
+      <header className={"topbar " + (solid || open ? "solid" : "")}>
+        <div className="wrap">
+          <a href="#hero" className="wordmark" onClick={() => setOpen(false)}>
+            Ника<small>Салон красоты</small>
           </a>
-        </div>
-      </div>
-      <div className="frame coverFoot">
-        <div className="facts">
-          <a href={SALON_INFO.yandexMapsUrl}>
-            <Star size={15} fill="currentColor" />
-            {SALON_INFO.rating} на Яндекс Картах
+          <nav className={open ? "shown" : ""}>
+            {links.map(([id, text]) => (
+              <a key={id} href={"#" + id} onClick={() => setOpen(false)}>
+                {text}
+              </a>
+            ))}
+          </nav>
+          <a className="pill call" href={"tel:" + salon.phoneRaw}>
+            <Phone size={16} />
+            {salon.phoneDisplay}
           </a>
-          <span>{SALON_INFO.hours}</span>
-        </div>
-        <div
-          className="pager"
-          role="group"
-          aria-label="Фотографии"
-          onKeyDown={(e) => {
-            if (e.key === "ArrowRight") step(1);
-            if (e.key === "ArrowLeft") step(-1);
-          }}
-        >
-          <span aria-live="polite">
-            0{index + 1}
-            <i />
-            03<span className="sr-only">{slides[index][1]}</span>
-          </span>
-          <button aria-label="Предыдущее фото" onClick={() => step(-1)}>
-            <ArrowLeft />
-          </button>
-          <button aria-label="Следующее фото" onClick={() => step(1)}>
-            <ArrowRight />
+          <button
+            aria-expanded={open}
+            aria-label={open ? "Закрыть меню" : "Открыть меню"}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <X /> : <Menu size={30} />}
           </button>
         </div>
-      </div>
-      <div className="ribbon marquee-group">
-        <div className="animate-marquee-left">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
-            <span key={i} aria-hidden={i >= MARQUEE_ITEMS.length}>
-              {item}
+      </header>
+      <section id="hero">
+        <div className="wrap">
+          <h1>
+            Красота,<em>которая вдохновляет</em>
+          </h1>
+          <p>
+            «Ника» — камерная студия красоты в Москве у метро «Пионерская».
+            Стрижки, окрашивание, маникюр, педикюр, уход за лицом и бровями.
+          </p>
+          <div className="actions">
+            <button className="pill" onClick={onBookClick}>
+              Записаться
+            </button>
+            <a className="pill outline-link" href="#services">
+              Наши услуги
+            </a>
+          </div>
+          <a className="rating-link" href={salon.yandexMapsUrl}>
+            <span aria-hidden>
+              <i />
+              <i />
+              <i />
             </span>
-          ))}
+            <span>
+              <b>{salon.rating}</b> · {salon.reviewsCount}
+            </span>
+          </a>
         </div>
-      </div>
-    </section>
+        <a href="#benefits" className="down">
+          Прокрутите вниз
+        </a>
+      </section>
+    </>
   );
 }

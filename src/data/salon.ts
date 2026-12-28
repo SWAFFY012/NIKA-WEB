@@ -81,7 +81,7 @@ export const SHOWCASE_DIRECTIONS = [
     labelTop: "03",
     labelBottom: "Косметология",
     description:
-      "Атравматичные чистки, деликатные пилинги, классический и буккальный массаж лица для свежести и тонуса.",
+      "Комбинированная чистка лица и деликатный пилинг.",
     image:
       "https://sil-beauty.ru/media/f/images/jrTrLjLrFDD4By5aHUFJZCsoHQ0.jpg",
     priceFrom: "от 1 800 ₽",
@@ -273,9 +273,9 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
   },
   {
     id: "cosmetology",
-    title: "Косметология и массаж",
+    title: "Косметология",
     shortTitle: "Косметология",
-    subtitle: "Уход за лицом, пилинги и скульптурный массаж",
+    subtitle: "Чистка лица, пилинг и депиляция",
     image:
       "https://sil-beauty.ru/media/f/images/Lsyod8BuIUjdiKZyl1vDmx699kU.jpg",
     items: [
@@ -293,22 +293,6 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
         price: 1800,
         priceLabel: "от 1 800 ₽",
         duration: "45 мин",
-      },
-      {
-        id: "cosmo-massage-classic",
-        name: "Классический массаж лица",
-        price: 1900,
-        priceLabel: "от 1 900 ₽",
-        duration: "50 мин",
-        popular: true,
-      },
-      {
-        id: "cosmo-massage-buccal",
-        name: "Буккальный скульптурный массаж",
-        price: 2600,
-        priceLabel: "от 2 600 ₽",
-        duration: "60 мин",
-        description: "Глубокая проработка овала лица и снятие зажимов",
       },
       {
         id: "cosmo-depilation",
@@ -440,14 +424,6 @@ export const REVIEWS: ReviewItem[] = [
     text: "Обожаю услугу в 4 руки — за полтора часа сразу и маникюр, и педикюр. Очень удобно, когда рядом с домом такой уровень сервиса.",
   },
   {
-    id: "r4",
-    author: "Ольга В.",
-    service: "Буккальный массаж лица",
-    date: "Яндекс Карты · 5.0",
-    rating: 5,
-    text: "После курса массажа лицо заметно подтянулось и ушла отёчность. Косметолог внимательная, всё объясняет и подбирает уход без навязывания.",
-  },
-  {
     id: "r5",
     author: "Дмитрий Р.",
     service: "Мужская стрижка",
@@ -470,7 +446,7 @@ export const MARQUEE_ITEMS = [
   "Сложное окрашивание",
   "Маникюр и педикюр",
   "Услуги в 4 руки",
-  "Косметология и массаж",
+  "Косметология",
   "Архитектура бровей",
   "Рейтинг 5.0 на Яндекс Картах",
 ];

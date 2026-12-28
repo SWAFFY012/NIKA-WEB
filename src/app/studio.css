@@ -1,0 +1,430 @@
+@font-face {
+  font-family: Playfair;
+  src: url(/fonts/playfair-normal.ttf);
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Playfair;
+  src: url(/fonts/playfair-italic.ttf);
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  --surface-cream: #fbf9f4;
+  --surface-sand: #ebe4d6;
+  --surface-espresso: #2a301f;
+  --surface-wine: #333b29;
+  --ink-primary: #26231c;
+  --ink-muted: #625f56;
+  --accent-gold: #d8c39c;
+  --olive: #3e4733;
+  --serif: Playfair, Georgia, serif;
+}
+.wrap {
+  width: 100%;
+  max-width: 1240px;
+  padding-inline: 32px;
+  margin: auto;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--olive);
+  color: #fcf8ef;
+  border-radius: 99px;
+  padding: 17px 34px;
+  font:
+    600 15.5px/1.5 Manrope,
+    sans-serif;
+  transition: 0.3s;
+}
+.pill:hover,
+.tiles article:hover,
+.cover-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 38px #29221722;
+}
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 45;
+  color: #fcf8ef;
+  transition: 0.3s;
+  padding: 18px 0;
+}
+.topbar.solid,
+.shown {
+  background: #f4efe6f5;
+  color: #26231c;
+  box-shadow: 0 2px 20px #0001;
+}
+.topbar .wrap,
+.topbar nav,
+.actions,
+.rating-link,
+.rating-link span:first-child {
+  display: flex;
+  align-items: center;
+}
+.topbar .wrap {
+  justify-content: space-between;
+}
+.topbar nav {
+  gap: 30px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.topbar nav a:hover {
+  color: #c7a977;
+}
+.topbar button {
+  display: none;
+}
+.wordmark {
+  font: 600 25px/1 var(--serif);
+}
+.wordmark small {
+  display: block;
+  color: #d8c39c;
+  font: italic 13px/1 "Cormorant Garamond";
+  letter-spacing: 0.16em;
+  margin-top: 4px;
+}
+.solid small {
+  color: #866537;
+}
+.call {
+  padding: 12px 22px;
+  font-size: 14px;
+}
+#hero {
+  display: flex;
+  position: relative;
+  min-height: 100dvh;
+  padding: 150px 0 90px;
+  background:
+    linear-gradient(102deg, #24231cc7, #28281e8c 34%, #28281e2e 58%, #28281e0d),
+    linear-gradient(0deg, #1c1c1480, transparent 36%),
+    url(/images/hero.jpg) right center/cover;
+  color: #fcf8ef;
+}
+#hero h1 {
+  font: 600 clamp(48px, 7.6vw, 104px)/0.99 var(--serif);
+  max-width: 620px;
+  letter-spacing: -0.02em;
+}
+#hero em {
+  display: block;
+  color: #d8c39c;
+  font-size: 0.94em;
+  font-weight: 500;
+}
+#hero p {
+  margin-top: 30px;
+  max-width: 500px;
+  font-size: clamp(16px, 1.7vw, 19px);
+  line-height: 1.62;
+  color: #f6f2e9ed;
+}
+.actions {
+  gap: 14px;
+  margin-top: 38px;
+  flex-wrap: wrap;
+}
+.outline-link {
+  background: transparent;
+  border: 1px solid #f4efe666;
+}
+.rating-link {
+  gap: 16px;
+  margin-top: 44px;
+  font-size: 14.5px;
+  width: fit-content;
+  color: #f6f2e9df;
+}
+.rating-link i {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: url(/images/cosmetology-art.jpg) center/cover;
+  border: 2px solid #f4efe6;
+}
+.rating-link i + i {
+  margin-left: -12px;
+  background-image: url(/images/nails-art.jpg);
+}
+.rating-link i:last-child {
+  background-image: url(/images/hero.jpg);
+  background-position: 78%;
+}
+.down {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 11px;
+  color: #f4efe6d9;
+}
+.down:after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(#d8c39c, transparent);
+  margin: 10px auto 0;
+}
+.block-space {
+  padding-block: clamp(72px, 9vw, 140px);
+}
+#benefits,
+#reviews {
+  background: linear-gradient(#f4efe6, #fbf9f4);
+}
+.headline {
+  margin: auto;
+  max-width: 720px;
+  text-align: center;
+  font: 600 clamp(34px, 5vw, 62px)/1.06 var(--serif);
+  letter-spacing: -0.02em;
+}
+.headline em,
+.tiles figure span {
+  color: #b08d57;
+  font-weight: 500;
+}
+.intro {
+  max-width: 600px;
+  margin: 22px auto 60px;
+  text-align: center;
+  color: #655f54;
+  font-size: clamp(15px, 1.5vw, 18px);
+  line-height: 1.65;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.tiles article,
+.tiles figure,
+.backside {
+  padding: 30px 26px;
+  background: #fbf9f4;
+  border: 1px solid #26231c1a;
+  border-radius: 24px;
+  transition: 0.35s;
+}
+.tiles article svg {
+  padding: 14px;
+  width: 54px;
+  height: 54px;
+  background: #ebe4d6;
+  color: var(--olive);
+  border-radius: 15px;
+  margin-bottom: 22px;
+}
+.tiles h3,
+.cover-card,
+.tiles figcaption {
+  font: 600 21px/1.25 var(--serif);
+  margin-bottom: 10px;
+}
+.tiles p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  opacity: 0.82;
+}
+.tiles article:last-child,
+.backside,
+.numbers,
+#booking,
+#prices {
+  background: linear-gradient(155deg, var(--olive), #2a301f);
+  color: #f4efe6;
+}
+.tiles .pill {
+  background: #d8bc88;
+  color: #26231c;
+  margin-top: 22px;
+  padding: 12px 22px;
+}
+.cover-card,
+.backside {
+  aspect-ratio: 3/4;
+  border-radius: 24px;
+  min-height: 300px;
+  width: 100%;
+  margin: 0;
+}
+.cover-card {
+  background-size: cover;
+  background-position: center;
+  color: white;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: 24px 18px;
+  transition: 0.35s;
+}
+.cover-card span,
+.backside button:first-child {
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+}
+.backside button:first-child {
+  float: right;
+}
+.backside h3 {
+  margin-top: 32px;
+}
+.numbers {
+  text-align: center;
+  padding: 72px 0;
+}
+.numbers strong {
+  display: block;
+  font: 600 clamp(32px, 5vw, 66px)/1.4 var(--serif);
+  color: #d8c39c;
+}
+#about {
+  background: #f4efe6;
+}
+#about .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+#about h2 {
+  text-align: left;
+  font-size: clamp(32px, 4.4vw, 56px);
+}
+#about p {
+  margin: 28px 0;
+  line-height: 1.7;
+}
+#about .wrap > div > div {
+  display: flex;
+  gap: 12px;
+  margin: 15px 0;
+}
+#about svg {
+  background: var(--olive);
+  color: white;
+  border-radius: 50%;
+  padding: 5px;
+  flex: none;
+}
+#about a {
+  margin-top: 20px;
+}
+.studio-photo {
+  aspect-ratio: 4/3.4;
+  background: url(/images/cosmetology-art.jpg) center/cover;
+  border-radius: 32px;
+  position: relative;
+}
+.studio-photo aside {
+  position: absolute;
+  right: -10px;
+  bottom: -24px;
+  padding: 22px;
+  background: #fbf9f4;
+  border-radius: 18px;
+  font: italic 21px "Cormorant Garamond";
+  box-shadow: 0 10px 40px #34260917;
+}
+#reviews .tiles {
+  grid-template-columns: repeat(3, 1fr);
+}
+.tiles figure {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.tiles blockquote {
+  font: 21px/1.5 "Cormorant Garamond";
+}
+.tiles figcaption {
+  margin-top: auto;
+  font-size: 17px;
+}
+.tiles small {
+  display: block;
+  font: 13px Manrope;
+  margin-top: 6px;
+}
+#works figure,
+#contacts .rounded-3xl,
+#booking :is(form, aside) {
+  border-radius: 24px;
+}
+@media (max-width: 1020px) {
+  .topbar nav,
+  .topbar .call {
+    display: none;
+  }
+  .topbar button {
+    display: block;
+  }
+  .topbar .shown {
+    display: grid;
+    position: absolute;
+    inset: 76px 0 auto;
+    padding: 24px;
+    gap: 20px;
+  }
+  .tiles,
+  #reviews .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #about .wrap {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .wrap {
+    padding-inline: 20px;
+  }
+  .tiles,
+  #reviews .tiles {
+    grid-template-columns: 1fr;
+  }
+  .cover-card,
+  .backside {
+    max-height: 420px;
+    aspect-ratio: auto;
+    height: 370px;
+  }
+  .numbers .tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #hero {
+    padding-bottom: 105px;
+  }
+  #hero .pill {
+    padding-inline: clamp(12px, 8vw, 34px);
+    white-space: nowrap;
+  }
+  .actions {
+    flex-wrap: nowrap;
+  }
+}
+@media (max-width: 370px) {
+  #hero .pill {
+    padding-inline: 15px;
+    font-size: 14px;
+  }
+  #hero h1 {
+    font-size: 43px;
+  }
+}
