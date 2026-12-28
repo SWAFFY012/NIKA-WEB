@@ -47,7 +47,7 @@ export function ReviewsMarquee() {
             {SALON_INFO.reviewsCount}
           </p>
           <h2 className="font-display text-4xl sm:text-5xl md:text-6xl leading-[1.03] text-[var(--ink-primary)] font-normal">
-            Нас рекомендуют соседям и подругам
+            Отзывы гостей
           </h2>
         </div>
 

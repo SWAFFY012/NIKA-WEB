@@ -1,76 +1,185 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { ArrowLeft, ArrowRight, Plus, X } from "lucide-react";
 import { GALLERY_WORKS } from "@/data/salon";
-import { cn } from "@/lib/utils";
 
-const FILTERS = ["Все", "Волосы", "Ногти", "Косметология", "Брови"];
+const categories = new Map([
+  ["Волосы", "hair"],
+  ["Ногти", "nails"],
+  ["Косметология", "cosmetology"],
+  ["Брови", "brows"],
+]);
+const filters = ["Все", ...categories.keys()];
+const nails = [34, 36, 38, 40, 42, 43, 45].map((suffix, i) => ({
+  id: "nail" + suffix,
+  category: "Ногти",
+  title: [
+    "Жемчужный блеск",
+    "Френч",
+    "Бордо",
+    "Нежный розовый",
+    "Розовый глянец",
+    "Натуральный нюд",
+    "Синий с блёстками",
+  ][i],
+  image: `/images/IMAGE 2026-12-27 20_14_${suffix}.jpg`,
+}));
+const fallbackPhotos: Record<string, { image: string; title: string }> = {
+  w1: { image: "/images/hair-art.jpg", title: "Мягкие волны" },
+  w2: { image: "/images/nails-art.jpg", title: "Маникюр в нюдовых тонах" },
+  w3: { image: "/images/cosmetology-art.jpg", title: "Линия бровей" },
+  w4: { image: "/images/cosmetology-art.jpg", title: "Уход за лицом" },
+};
 
-export function GallerySection() {
+export function GallerySection({
+  onChoose,
+}: {
+  onChoose: (category: string) => void;
+}) {
   const [filter, setFilter] = useState("Все");
-
-  const visible =
-    filter === "Все"
-      ? GALLERY_WORKS
-      : GALLERY_WORKS.filter((w) => w.category === filter);
-
+  const [selectedId, setSelectedId] = useState("");
+  const [failed, setFailed] = useState<string[]>([]);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const touch = useRef(0);
+  const photos = GALLERY_WORKS.flatMap((work) => {
+    if (!failed.includes(work.id)) return [work];
+    const replacement = fallbackPhotos[work.id];
+    if (!replacement || (work.id === "w3" && filter === "Все")) return [];
+    return [{ ...work, ...replacement }];
+  });
+  const visible = [...photos, ...nails].filter(
+    (w) => filter === "Все" || w.category === filter,
+  );
+  const index = Math.max(
+    0,
+    visible.findIndex((w) => w.id === selectedId),
+  );
+  const selected = visible[index];
+  function step(delta: number) {
+    setSelectedId(
+      visible[(index + delta + visible.length) % visible.length].id,
+    );
+  }
+  function photo(work: typeof selected, large = false) {
+    return (
+      <Image
+        fill
+        src={work.image}
+        onError={
+          work.image.startsWith("/")
+            ? undefined
+            : () =>
+                setFailed((ids) =>
+                  ids.includes(work.id) ? ids : [...ids, work.id],
+                )
+        }
+        alt={work.title}
+        className={
+          large
+            ? "object-contain"
+            : "object-cover transition-transform duration-700 group-hover:scale-105"
+        }
+      />
+    );
+  }
   return (
-    <section id="works" className="py-20 md:py-28 bg-[var(--surface-cream)]">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-          <div>
-            <p className="text-sm font-medium text-[var(--ink-muted)] mb-2">
-              Портфолио
-            </p>
-            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl leading-[1.03] text-[var(--ink-primary)] font-normal">
-              Эстетика в деталях
-            </h2>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            {FILTERS.map((f) => (
-              <button
-                key={f}
-                type="button"
-                onClick={() => setFilter(f)}
-                className={cn(
-                  "cursor-pointer px-4 py-2 rounded-full text-sm font-medium transition-colors border",
-                  filter === f
-                    ? "bg-[var(--surface-espresso)] text-[#F6F1E9] border-[var(--surface-espresso)]"
-                    : "bg-transparent text-[var(--ink-primary)] border-[var(--border-hairline)] hover:bg-[var(--surface-sand)]"
-                )}
-              >
-                {f}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {visible.map((work) => (
-            <figure
-              key={work.id}
-              className="group relative overflow-hidden rounded-3xl bg-[var(--surface-sand)] aspect-[4/5]"
+    <section id="works" className="frame py-20 md:py-32">
+      <div className="flex flex-wrap justify-between items-end gap-7 mb-10">
+        <h2>Галерея</h2>
+        <div className="flex flex-wrap gap-x-5 gap-y-3">
+          {filters.map((f) => (
+            <button
+              key={f}
+              aria-pressed={filter === f}
+              className="pb-1 text-sm border-b border-transparent aria-pressed:border-current"
+              onClick={() => {
+                setFilter(f);
+                setSelectedId("");
+              }}
             >
-              <img
-                src={work.image}
-                alt={work.title}
-                loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface-espresso)]/80 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
-              <figcaption className="absolute bottom-0 inset-x-0 p-6 text-[#F6F1E9]">
-                <span className="inline-block text-xs text-[var(--accent-gold)] mb-1">
-                  {work.category}
-                </span>
-                <p className="font-display text-2xl font-normal leading-snug">
-                  {work.title}
-                </p>
-              </figcaption>
-            </figure>
+              {f}
+            </button>
           ))}
         </div>
       </div>
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-7">
+        {visible.map((work) => (
+          <figure key={work.id}>
+            <button
+              className="group relative block w-full aspect-[4/5] overflow-hidden bg-[var(--surface-sand)]"
+              onClick={() => {
+                setSelectedId(work.id);
+                dialog.current?.showModal();
+              }}
+            >
+              {photo(work)}
+              <Plus
+                className="absolute right-3 bottom-3 text-white bg-black/30 rounded-full p-2"
+                size={35}
+              />
+            </button>
+            <figcaption className="font-display text-xl md:text-3xl mt-3 leading-tight">
+              {work.title}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <dialog
+        ref={dialog}
+        className="viewer"
+        aria-label="Просмотр фотографий"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") step(-1);
+          if (e.key === "ArrowRight") step(1);
+        }}
+      >
+        <div className="flex items-center justify-between mb-4">
+          <span aria-live="polite">
+            {index + 1} / {visible.length} · {selected.title}
+          </span>
+          <button aria-label="Закрыть" onClick={() => dialog.current?.close()}>
+            <X />
+          </button>
+        </div>
+        <div
+          className="relative h-[64svh]"
+          onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
+          onTouchEnd={(e) => {
+            const x = touch.current - e.changedTouches[0].clientX;
+            if (Math.abs(x) > 45) step(Math.sign(x));
+          }}
+        >
+          {photo(selected, true)}
+        </div>
+        <div className="flex items-center justify-between mt-4">
+          <button
+            aria-label="Назад"
+            disabled={visible.length === 1}
+            onClick={() => step(-1)}
+          >
+            <ArrowLeft />
+          </button>
+          <button
+            className="underline underline-offset-4"
+            onClick={() => {
+              dialog.current?.close();
+              const id = categories.get(selected.category);
+              if (id) onChoose(id);
+            }}
+          >
+            Услуги и цены
+          </button>
+          <button
+            aria-label="Вперёд"
+            disabled={visible.length === 1}
+            onClick={() => step(1)}
+          >
+            <ArrowRight />
+          </button>
+        </div>
+      </dialog>
     </section>
   );
 }

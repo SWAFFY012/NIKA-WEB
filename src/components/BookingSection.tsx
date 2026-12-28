@@ -122,7 +122,7 @@ export function BookingSection({
             Онлайн-запись без предоплаты
           </p>
           <h2 className="font-display text-4xl sm:text-5xl md:text-6xl leading-[1.03] font-normal">
-            Выберите удобное время за 30 секунд
+            Выберите время
           </h2>
         </div>
 
@@ -249,7 +249,7 @@ export function BookingSection({
                     })}
                   </div>
 
-                  <div className="mt-3 grid grid-cols-4 sm:grid-cols-6 gap-2">
+                  <div className="mt-3 grid grid-cols-3 sm:grid-cols-5 gap-2">
                     {TIME_SLOTS.map((slot) => (
                       <button
                         key={slot}

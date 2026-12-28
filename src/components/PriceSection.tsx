@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowUpRight, Clock, Sparkles } from "lucide-react";
 import { SERVICE_CATEGORIES, ServiceItem } from "@/data/salon";
 import { cn } from "@/lib/utils";
@@ -26,7 +27,7 @@ export function PriceSection({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
             <p className="text-sm font-medium text-[var(--accent-gold)] mb-2">
-              Прозрачный прайс-лист
+              Меню салона
             </p>
             <h2 className="font-display text-4xl sm:text-5xl md:text-6xl leading-[1.03] font-normal">
               Услуги и цены
@@ -46,7 +47,7 @@ export function PriceSection({
                     "cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium transition-all duration-200 border",
                     active
                       ? "bg-[#F6F1E9] text-[var(--ink-primary)] border-[#F6F1E9]"
-                      : "bg-white/5 text-[#F6F1E9]/80 border-white/15 hover:bg-white/10"
+                      : "bg-white/5 text-[#F6F1E9]/80 border-white/15 hover:bg-white/10",
                   )}
                 >
                   <span>{cat.shortTitle}</span>
@@ -55,7 +56,7 @@ export function PriceSection({
                       "text-xs px-1.5 py-0.5 rounded-full",
                       active
                         ? "bg-[var(--ink-primary)]/10 text-[var(--ink-primary)]"
-                        : "bg-white/10 text-[var(--accent-gold)]"
+                        : "bg-white/10 text-[var(--accent-gold)]",
                     )}
                   >
                     {cat.items.length}
@@ -69,9 +70,10 @@ export function PriceSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left preview card */}
           <div className="lg:col-span-4 rounded-3xl overflow-hidden bg-white/5 border border-white/10">
-            <div className="aspect-[4/3] overflow-hidden">
-              <img
-                src={activeCategory.image}
+            <div className="relative aspect-[4/3] overflow-hidden">
+              <Image
+                fill
+                src={`/images/${activeCategory.id === "brows" ? "cosmetology" : activeCategory.id}-art.jpg`}
                 alt={activeCategory.title}
                 className="w-full h-full object-cover"
               />
@@ -84,8 +86,7 @@ export function PriceSection({
                 {activeCategory.subtitle}
               </p>
               <p className="mt-4 text-xs text-[#F6F1E9]/50">
-                Нажмите на любую услугу справа, чтобы сразу выбрать её в
-                онлайн-записи.
+                Нажмите «Выбрать», чтобы перейти к записи на эту услугу.
               </p>
             </div>
           </div>
@@ -95,7 +96,7 @@ export function PriceSection({
             {activeCategory.items.map((item) => (
               <div
                 key={item.id}
-                className="group py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors hover:bg-white/[0.03] px-3 -mx-3 rounded-xl"
+                className="group py-4 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-3 transition-colors hover:bg-white/[0.03] px-3 -mx-3 rounded-xl"
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-2.5 flex-wrap">
@@ -116,7 +117,7 @@ export function PriceSection({
                   )}
                 </div>
 
-                <div className="flex items-center justify-between sm:justify-end gap-5 shrink-0">
+                <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-5 shrink-0">
                   <span className="inline-flex items-center gap-1.5 text-xs text-[#F6F1E9]/55">
                     <Clock className="w-3.5 h-3.5" />
                     {item.duration}
