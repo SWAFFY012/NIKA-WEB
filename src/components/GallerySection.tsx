@@ -41,6 +41,7 @@ export function GallerySection({
   const [filter, setFilter] = useState("Все");
   const [selectedId, setSelectedId] = useState("");
   const [failed, setFailed] = useState<string[]>([]);
+  const [expanded, setExpanded] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   const touch = useRef(0);
   const photos = GALLERY_WORKS.flatMap((work) => {
@@ -96,6 +97,7 @@ export function GallerySection({
               className="pb-1 text-sm border-b border-transparent aria-pressed:border-current"
               onClick={() => {
                 setFilter(f);
+                setExpanded(false);
                 setSelectedId("");
               }}
             >
@@ -105,8 +107,8 @@ export function GallerySection({
         </div>
       </div>
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-7">
-        {visible.map((work) => (
-          <figure key={work.id}>
+        {(expanded ? visible : visible.slice(0, 6)).map((work) => (
+          <figure key={work.id} className="relative">
             <button
               className="group relative block w-full aspect-[4/5] overflow-hidden bg-[var(--surface-sand)]"
               onClick={() => {
@@ -116,16 +118,25 @@ export function GallerySection({
             >
               {photo(work)}
               <Plus
-                className="absolute right-3 bottom-3 text-white bg-black/30 rounded-full p-2"
+                className="absolute right-3 top-3 text-white bg-black/30 rounded-full p-2"
                 size={35}
               />
             </button>
-            <figcaption className="font-display text-xl md:text-3xl mt-3 leading-tight">
+            <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-[#1d302b]/95 to-transparent px-3 pb-4 pt-12 md:px-6 md:pb-6 font-display text-lg md:text-3xl text-[#f6f1e9] leading-tight">
               {work.title}
             </figcaption>
           </figure>
         ))}
       </div>
+      {visible.length > 6 && (
+        <button
+          className="block mx-auto mt-10 lg:mt-20 border-b py-1 text-sm"
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded ? "Свернуть галерею" : "Показать ещё"}
+        </button>
+      )}
       <dialog
         ref={dialog}
         className="viewer"
