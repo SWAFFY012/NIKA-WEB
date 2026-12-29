@@ -96,8 +96,14 @@ export function EditorialShowcase() {
           </Reveal>
         </div>
 
-        {/* Mobile: crisp 2-column compact grid (2 cards side-by-side, zero stretch/3D glitch) */}
-        <div className="grid grid-cols-2 gap-3 md:hidden">
+        {/* Mobile: crisp 2-column compact grid with same PopupCards scroll-linked stand-up animation */}
+        <PopupCards
+          order="center"
+          bounce={0.8}
+          angle={88}
+          dim={0.45}
+          className="relative grid grid-cols-2 gap-3 md:hidden"
+        >
           {SERVICE_CATEGORIES.map((cat) => {
             const minPrice = Math.min(...cat.items.map((item) => item.price));
             const cover =
@@ -138,7 +144,7 @@ export function EditorialShowcase() {
               </Link>
             );
           })}
-        </div>
+        </PopupCards>
 
         {/* Desktop: 4 wide direction cards in 2x2 with PopupCards 3D stand-up entrance */}
         <PopupCards
