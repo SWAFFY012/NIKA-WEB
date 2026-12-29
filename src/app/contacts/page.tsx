@@ -24,7 +24,7 @@ import { FlutedGlassBg } from "@/components/ui/fluted-glass-bg";
 
 const NAV_LINKS = [
   ["/#directions", "Направления"],
-  ["/#cases", "Кейсы"],
+  ["/directions/hair", "Прайс-лист"],
   ["/gallery", "Галерея"],
   ["/#reviews", "Отзывы"],
   ["/contacts", "Контакты"],

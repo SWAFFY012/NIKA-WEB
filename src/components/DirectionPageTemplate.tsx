@@ -34,7 +34,7 @@ const DIRECTION_IMAGES: Record<string, string> = {
 
 const NAV_LINKS = [
   ["/#directions", "Направления"],
-  ["/#cases", "Кейсы"],
+  ["/directions/hair", "Прайс-лист"],
   ["/gallery", "Галерея"],
   ["/#reviews", "Отзывы"],
   ["/contacts", "Контакты"],

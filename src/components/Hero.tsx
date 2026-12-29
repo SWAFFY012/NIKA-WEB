@@ -8,7 +8,7 @@ import { Reveal } from "@/components/ui/reveal";
 
 const links = [
   ["/#directions", "Направления"],
-  ["/#cases", "Кейсы"],
+  ["/directions/hair", "Прайс-лист"],
   ["/gallery", "Галерея"],
   ["/#reviews", "Отзывы"],
   ["/contacts", "Контакты"],
