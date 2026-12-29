@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowUpRight, Clock, Sparkles } from "lucide-react";
 import { SERVICE_CATEGORIES, ServiceItem } from "@/data/salon";
 import { cn } from "@/lib/utils";
+import { BlurReveal } from "@/components/ui/blur-reveal";
 
 export function PriceSection({
   activeCategoryId,
@@ -29,9 +30,15 @@ export function PriceSection({
             <p className="text-sm font-medium text-[var(--accent-gold)] mb-2">
               Меню салона
             </p>
-            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl leading-[1.03] font-normal">
+            <BlurReveal
+              as="h2"
+              inView
+              speedReveal={1.8}
+              speedSegment={0.65}
+              className="font-display text-4xl sm:text-5xl md:text-6xl leading-[1.03] font-normal"
+            >
               Услуги и цены
-            </h2>
+            </BlurReveal>
           </div>
 
           {/* Category filter pills with live counts */}

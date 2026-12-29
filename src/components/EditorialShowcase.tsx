@@ -1,187 +1,155 @@
 "use client";
-import { useState } from "react";
-import {
-  Scissors,
-  CalendarDays,
-  Clock,
-  Heart,
-  MapPin,
-  Star,
-  Sparkles,
-  Check,
-} from "lucide-react";
-import { SALON_INFO as salon, SERVICE_CATEGORIES } from "@/data/salon";
-const features = [
-  [
-    Clock,
-    "В четыре руки",
-    "Два мастера делают маникюр и педикюр одновременно.",
+
+import { useRouter } from "next/navigation";
+import { SERVICE_CATEGORIES } from "@/data/salon";
+import { PopupCards } from "@/components/ui/popup-cards";
+import ReadingMorphCard, {
+  type ReadingScene,
+  type ReadingStat,
+} from "@/components/ui/reading-morph-card";
+import { BlurReveal } from "@/components/ui/blur-reveal";
+import { Reveal } from "@/components/ui/reveal";
+
+const DIRECTION_SCENES: Record<string, ReadingScene[]> = {
+  hair: [
+    { src: "/images/hair-art.jpg", alt: "Стрижка и мягкие локоны" },
+    { src: "/images/case-balayage.jpg", alt: "Балаяж и живой блеск волос" },
+    { src: "/images/hero.jpg", alt: "Атмосфера студии красоты Ника" },
   ],
-  [
-    Scissors,
-    "Для всей семьи",
-    "Женские, мужские и детские стрижки в одном салоне.",
+  nails: [
+    { src: "/images/nails-art.jpg", alt: "Нюдовый маникюр с укреплением" },
+    { src: "/images/IMAGE 2026-12-27 20_14_34.jpg", alt: "Жемчужный блеск" },
+    { src: "/images/IMAGE 2026-12-27 20_14_36.jpg", alt: "Классический френч" },
+    { src: "/images/IMAGE 2026-12-27 20_14_38.jpg", alt: "Бордовый гель-лак" },
+    { src: "/images/IMAGE 2026-12-27 20_14_40.jpg", alt: "Нежный розовый" },
   ],
-  [Sparkles, "Уход за лицом", "Комбинированная чистка и деликатный пилинг."],
-  [
-    Heart,
-    "Внимание к деталям",
-    "От оформления чёлки до подбора формы и оттенка бровей.",
+  cosmetology: [
+    { src: "/images/cosmetology-art.jpg", alt: "Эстетический уход за лицом" },
+    { src: "/images/case-lashes.jpg", alt: "Деликатный уход и сияние кожи" },
   ],
-  [
-    MapPin,
-    "Рядом с метро",
-    "ТЦ «Давыдково» у станции «Пионерская», первый этаж.",
+  brows: [
+    { src: "/images/brows.jpg", alt: "Архитектура и укладка бровей" },
+    { src: "/images/case-lashes.jpg", alt: "Ламинирование ресниц" },
+    { src: "/images/cosmetology-art.jpg", alt: "Комплексный уход" },
   ],
-  [
-    CalendarDays,
-    "Без выходных",
-    "Принимаем каждый день с 10 утра до 9 вечера.",
-  ],
-  [
-    Star,
-    "Открытый прайс",
-    "Цена и длительность каждой услуги видны до записи.",
-  ],
-] as const;
-const photos = ["hair-art", "nails-art", "cosmetology-art", "brows"];
-export function EditorialShowcase({
-  onSelectCategory,
-}: {
-  onSelectCategory: (id: string) => void;
-}) {
-  const [active, setActive] = useState("");
+};
+
+const DIRECTION_DESCRIPTIONS: Record<string, string> = {
+  hair: "Женские, мужские и детские стрижки, каре и каскад, стрижка горячими ножницами, бережное окрашивание и тонирование для естественного блеска.",
+  nails:
+    "Классический, комбинированный и аппаратный маникюр, выравнивание базой, укрепление гелем, наращивание и эстетичный педикюр с покрытием.",
+  cosmetology:
+    "Комбинированная чистка лица, деликатный пилинг и бережная депиляция для ровного тона, чистоты и здорового сияния кожи.",
+  brows:
+    "Архитектура и окрашивание бровей, долговременная укладка, уход за ресницами, прокол ушей и популярные комплексы в четыре руки.",
+};
+
+const DIRECTION_EYEBROWS: Record<string, string> = {
+  hair: "Направление 01",
+  nails: "Направление 02",
+  cosmetology: "Направление 03",
+  brows: "Направление 04",
+};
+
+/** Soft sage-gold ambient floor glow underneath the pop-up cards, brightening as they stand up. */
+function FloorGlow() {
   return (
-    <>
-      <section id="benefits" className="block-space">
-        <div className="wrap">
-          <h2 className="headline">
-            Почему выбирают <em>«Нику»</em>
-          </h2>
-          <p className="intro">
-            Можно прийти на стрижку всей семьёй или успеть сделать маникюр и
-            педикюр за один визит.
-          </p>
-          <div className="tiles">
-            {features.map(([Icon, title, body]) => (
-              <article key={title}>
-                <Icon />
-                <h3>{title}</h3>
-                <p>{body}</p>
-              </article>
-            ))}
-            <article>
-              <h3>Когда вам удобно?</h3>
-              <p>Выберите услугу, день и время визита.</p>
-              <a className="pill" href="#booking">
-                Записаться
-              </a>
-            </article>
-          </div>
-        </div>
-      </section>
-      <section id="services" className="wrap block-space">
-        <h2 className="headline">
-          Забота, которую <em>хочется</em> повторить
-        </h2>
-        <p className="intro">
-          Нажмите на карточку, чтобы узнать стоимость и перейти к прайсу.
-        </p>
-        <div className="tiles">
-          {SERVICE_CATEGORIES.map((cat, i) =>
-            active === cat.id ? (
-              <div className="backside" key={cat.id}>
-                <button aria-label="Назад" onClick={() => setActive("")}>
-                  ←
-                </button>
-                <em>
-                  от{" "}
-                  {Math.min(...cat.items.map((x) => x.price)).toLocaleString(
-                    "ru-RU",
-                  )}{" "}
-                  ₽
-                </em>
-                <h3>{cat.shortTitle}</h3>
-                <p>{cat.subtitle}</p>
-                <button
-                  className="pill"
-                  onClick={() => onSelectCategory(cat.id)}
-                >
-                  Услуги и цены
-                </button>
-              </div>
-            ) : (
-              <button
-                key={cat.id}
-                className="cover-card"
-                style={{
-                  backgroundImage:
-                    'linear-gradient(transparent 40%,#18170fd9),url("/images/' +
-                    photos[i] +
-                    '.jpg")',
-                }}
-                onClick={() => setActive(cat.id)}
-              >
-                {cat.shortTitle}
-                <span>→</span>
-              </button>
-            ),
-          )}
-        </div>
-      </section>
-    </>
+    <div
+      data-still
+      aria-hidden="true"
+      className="pointer-events-none absolute -inset-x-[6vw] top-[45%] h-[70%] -z-10"
+      style={{ opacity: "calc(0.08 + var(--rise) * 0.72)" }}
+    >
+      <div className="h-full w-full bg-[radial-gradient(closest-side,rgba(138,178,154,0.22),rgba(229,204,170,0.10)_55%,transparent_100%)]" />
+    </div>
   );
 }
-export function About() {
+
+export function EditorialShowcase() {
+  const router = useRouter();
+
   return (
-    <>
-      <div className="numbers">
-        <div className="wrap tiles">
-          {[
-            [salon.rating, "на Яндекс Картах"],
-            ["120+", "отзывов"],
-            ["4", "направления"],
-            ["7", "дней в неделю"],
-          ].map(([n, t]) => (
-            <div key={t}>
-              <strong>{n}</strong>
-              {t}
-            </div>
-          ))}
-        </div>
-      </div>
-      <section id="about" className="block-space">
-        <div className="wrap">
-          <div>
-            <h2 className="headline">
-              Студия красоты <em>«Ника»</em>
-            </h2>
-            <p>
-              {salon.address}. Мы на первом этаже ТЦ «Давыдково», в павильонах 8
-              и 11.
+    <section id="directions" className="section-cream block-space overflow-x-clip">
+      <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="text-center mb-10 md:mb-12">
+          <Reveal delay={0} y={18}>
+            <p className="text-xs font-medium tracking-[0.2em] uppercase text-[var(--ink-muted)] mb-3">
+              Четыре пространства заботы
             </p>
-            {[
-              "Стрижки, укладки и окрашивание",
-              "Маникюр и педикюр в четыре руки",
-              "Косметология, брови и ресницы",
-            ].map((x) => (
-              <div key={x}>
-                <Check size={24} />
-                {x}
-              </div>
-            ))}
-            <a href="#booking" className="pill">
-              Записаться
-            </a>
-          </div>
-          <div className="studio-photo">
-            <aside>
-              ✦<br />
-              {salon.hours}
-            </aside>
-          </div>
+          </Reveal>
+          <BlurReveal
+            as="h2"
+            inView
+            speedReveal={1.8}
+            speedSegment={0.65}
+            className="headline"
+          >
+            Наши направления
+          </BlurReveal>
+          <Reveal delay={0.18} y={20}>
+            <p className="intro !mb-0 !mt-4">
+              Наведите на карточку, чтобы полистать кейсы и прочитать полное
+              описание — кнопка «Прайс-лист» откроет все услуги и цены.
+            </p>
+          </Reveal>
         </div>
-      </section>
-    </>
+
+        {/* 4 wide direction cards in 2 rows x 2 columns with PopupCards 3D stand-up entrance */}
+        <PopupCards
+          order="center"
+          bounce={0.8}
+          angle={106}
+          dim={0.5}
+          className="relative grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-7"
+        >
+          <FloorGlow />
+          {SERVICE_CATEGORIES.map((cat) => {
+            const minPrice = Math.min(...cat.items.map((item) => item.price));
+            const stats: ReadingStat[] = [
+              {
+                value: `от ${minPrice.toLocaleString("ru-RU")} ₽`,
+                label: "Цена",
+              },
+              {
+                value: String(cat.items.length),
+                label: "Услуг",
+              },
+              {
+                value: "5.0 ★",
+                label: "Яндекс Карты",
+                restOnly: true,
+              },
+            ];
+
+            return (
+              <div key={cat.id} className="w-full">
+                <ReadingMorphCard
+                  title={cat.title}
+                  author={DIRECTION_EYEBROWS[cat.id] ?? cat.shortTitle}
+                  synopsis={DIRECTION_DESCRIPTIONS[cat.id] ?? cat.subtitle}
+                  stats={stats}
+                  scenes={
+                    DIRECTION_SCENES[cat.id] ?? [
+                      { src: "/images/hair-art.jpg", alt: cat.title },
+                    ]
+                  }
+                  resumeLabel="Прайс-лист"
+                  onResume={() => {
+                    window.dispatchEvent(
+                      new CustomEvent("nika:navigate", {
+                        detail: { href: `/directions/${cat.id}` },
+                      })
+                    );
+                  }}
+                  width="100%"
+                  height="520px"
+                  fontHref={null}
+                />
+              </div>
+            );
+          })}
+        </PopupCards>
+      </div>
+    </section>
   );
 }

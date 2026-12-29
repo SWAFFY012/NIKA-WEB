@@ -1,98 +1,187 @@
 "use client";
 
-import { ArrowUpRight, Clock, MapPin, Phone } from "lucide-react";
-import { SALON_INFO } from "@/data/salon";
+import Link from "next/link";
+import { Star } from "lucide-react";
+import { SALON_INFO, SERVICE_CATEGORIES } from "@/data/salon";
 
 export function ContactsFooter({ onBookClick }: { onBookClick: () => void }) {
+  const telegramUrl = `https://t.me/${SALON_INFO.telegramUsername}`;
+  const whatsappUrl = `https://wa.me/${SALON_INFO.whatsappNumber}`;
+
   return (
-    <footer
-      id="contacts"
-      className="bg-[var(--surface-cream)] text-[var(--ink-primary)] pt-20 md:pt-28 pb-12"
-    >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-16">
-          <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl bg-[var(--surface-sand)] p-7 sm:p-9">
-            <div>
-              <p className="text-sm font-medium text-[var(--ink-muted)] mb-2">
-                Контакты и маршрут
-              </p>
-              <h2 className="font-display text-4xl sm:text-5xl font-normal leading-tight">
-                Ждём вас в «Нике»
-              </h2>
+    <footer className="relative overflow-hidden bg-[#0c1713]/85 border-t border-[#e5ccaa]/12 text-[#FAF4E9] pt-16 md:pt-20 pb-8 backdrop-blur-md">
+      <div className="wrap relative z-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-12">
+          {/* Column 1: Brand & Rating */}
+          <div className="lg:col-span-4 space-y-4">
+            <Link href="/" className="inline-block">
+              <span className="font-display text-4xl font-medium tracking-[-0.02em] text-[#FAF4E9]">
+                Ника{" "}
+                <span className="italic text-[#e5ccaa] font-normal">
+                  Studio
+                </span>
+              </span>
+            </Link>
+            <p className="text-[15.5px] leading-relaxed text-[#FAF4E9]/75 max-w-xs">
+              Камерная студия красоты у метро «Пионерская». Волосы, ногтевой
+              сервис, косметология, брови и ресницы — ежедневно и с заботой.
+            </p>
+            <a
+              href={SALON_INFO.yandexMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-[15.5px] font-medium text-[#e5ccaa] hover:underline underline-offset-4"
+            >
+              <span>Яндекс Карты: {SALON_INFO.rating}</span>
+              <Star className="w-4 h-4 fill-current" />
+              <span>· 120+ отзывов</span>
+            </a>
+          </div>
 
-              <div className="mt-7 space-y-4 text-sm sm:text-base">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#9A7B3E] shrink-0 mt-0.5" />
-                  <div>
-                    <p className="font-medium">{SALON_INFO.address}</p>
-                    <p className="text-sm text-[var(--ink-muted)]">
-                      {SALON_INFO.addressDetail}
-                    </p>
-                    <p className="text-xs text-[var(--ink-muted)] mt-1">
-                      м. {SALON_INFO.metro.join(" / ")}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <Clock className="w-5 h-5 text-[#9A7B3E] shrink-0" />
-                  <span>{SALON_INFO.hours}</span>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <Phone className="w-5 h-5 text-[#9A7B3E] shrink-0" />
-                  <a
-                    href={`tel:${SALON_INFO.phoneRaw}`}
-                    className="font-medium hover:underline"
+          {/* Column 2: Directions */}
+          <div className="lg:col-span-2">
+            <h3 className="text-[16px] font-semibold tracking-wide text-[#FAF4E9] mb-4">
+              Направления
+            </h3>
+            <ul className="space-y-3 text-[15.5px] text-[#FAF4E9]/75">
+              {SERVICE_CATEGORIES.map((cat) => (
+                <li key={cat.id}>
+                  <Link
+                    href={`/directions/${cat.id}`}
+                    className="hover:text-[#e5ccaa] transition-colors"
                   >
-                    {SALON_INFO.phoneDisplay}
-                  </a>
-                </div>
-              </div>
-            </div>
+                    {cat.shortTitle}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  href="/gallery"
+                  className="hover:text-[#e5ccaa] transition-colors"
+                >
+                  Галерея работ
+                </Link>
+              </li>
+            </ul>
+          </div>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={onBookClick}
-                className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-[var(--surface-espresso)] text-[#F6F1E9] px-6 py-3 text-sm font-medium hover:bg-[#425e52] transition-colors"
-              >
-                <span>Записаться онлайн</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </button>
+          {/* Column 3: Studio Navigation */}
+          <div className="lg:col-span-3">
+            <h3 className="text-[16px] font-semibold tracking-wide text-[#FAF4E9] mb-4">
+              Студия
+            </h3>
+            <ul className="space-y-3 text-[15.5px] text-[#FAF4E9]/75">
+              <li>
+                <Link
+                  href="/#directions"
+                  className="hover:text-[#e5ccaa] transition-colors"
+                >
+                  Наши направления
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#cases"
+                  className="hover:text-[#e5ccaa] transition-colors"
+                >
+                  Кейсы мастеров
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#reviews"
+                  className="hover:text-[#e5ccaa] transition-colors"
+                >
+                  Отзывы гостей
+                </Link>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={onBookClick}
+                  className="cursor-pointer hover:text-[#e5ccaa] transition-colors"
+                >
+                  Онлайн-запись
+                </button>
+              </li>
+              <li>
+                <Link
+                  href="/contacts"
+                  className="hover:text-[#e5ccaa] transition-colors"
+                >
+                  Контакты и маршрут
+                </Link>
+              </li>
+            </ul>
+          </div>
 
+          {/* Column 4: Contact & Developer */}
+          <div className="lg:col-span-3 space-y-3">
+            <h3 className="text-[16px] font-semibold tracking-wide text-[#FAF4E9] mb-4">
+              Связаться
+            </h3>
+            <a
+              href={`tel:${SALON_INFO.phoneRaw}`}
+              className="block text-[22px] font-semibold text-[#FAF4E9] hover:text-[#e5ccaa] transition-colors"
+            >
+              {SALON_INFO.phoneDisplay}
+            </a>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 text-[15.5px] text-[#e5ccaa]">
               <a
-                href={SALON_INFO.yandexMapsUrl}
+                href={telegramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--border-hairline)] bg-white/70 px-5 py-3 text-sm font-medium hover:bg-white transition-colors"
+                className="hover:underline underline-offset-4"
               >
-                <span>Открыть в Яндекс Картах</span>
-                <ArrowUpRight className="w-4 h-4" />
+                Telegram @{SALON_INFO.telegramUsername}
+              </a>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline underline-offset-4"
+              >
+                WhatsApp
+              </a>
+            </div>
+            <p className="text-[15.5px] leading-relaxed text-[#FAF4E9]/75 pt-1">
+              {SALON_INFO.address}
+              <br />
+              {SALON_INFO.addressDetail}
+            </p>
+            <p className="text-[15.5px] text-[#FAF4E9]/65">{SALON_INFO.hours}</p>
+
+            <div className="pt-3">
+              <p className="text-[16px] font-semibold text-[#FAF4E9] mb-1">
+                Разработчик сайта
+              </p>
+              <a
+                href="https://alyy-web.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[15.5px] text-[#FAF4E9]/75 underline underline-offset-4 hover:text-[#e5ccaa] transition-colors"
+              >
+                alyy-web.vercel.app
               </a>
             </div>
           </div>
-
-          <div className="lg:col-span-7 min-h-[340px] rounded-3xl overflow-hidden border border-[var(--border-hairline)] bg-[var(--surface-sand)]">
-            <iframe
-              title="Салон красоты Ника на Яндекс Картах"
-              src={SALON_INFO.yandexMapEmbedUrl}
-              className="w-full h-full min-h-[340px] border-0"
-              loading="lazy"
-              allowFullScreen
-            />
-          </div>
         </div>
 
-        <div className="pt-8 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-[var(--ink-muted)]">
-          <div className="flex items-center gap-3">
-            <span className="font-display text-2xl text-[var(--ink-primary)]">
-              Ника
-            </span>
-            <span>· Салон красоты, ул. Кастанаевская 54к3</span>
-          </div>
-          <p>© {new Date().getFullYear()} Салон красоты «Ника». Все права защищены.</p>
+        {/* Bottom clean copyright row */}
+        <div className="border-t border-[#FAF4E9]/14 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[15px] text-[#FAF4E9]/65">
+          <p>
+            © {new Date().getFullYear()} Салон красоты «Ника». Москва, ул.
+            Кастанаевская, 54, корп. 3.
+          </p>
         </div>
+      </div>
+
+      {/* Giant subtle bottom watermark */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none overflow-hidden text-center font-display font-semibold tracking-[-0.04em] text-[#FAF4E9]/[0.04] leading-[0.82] mt-4 -mb-6 text-[clamp(72px,15vw,210px)] whitespace-nowrap"
+      >
+        Ника Studio
       </div>
     </footer>
   );

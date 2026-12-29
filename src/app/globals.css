@@ -62,8 +62,7 @@
 }
 
 .sage,
-#prices,
-#booking {
+#prices {
   color: #faf4e9;
   background:
     radial-gradient(ellipse 75% 100% at 108% 90%, #d7c7a361, transparent 70%),
@@ -362,7 +361,7 @@ main h2 {
   max-width: none;
 }
 #reviews article {
-  background: var(--surface-cream);
+  background: linear-gradient(160deg, #fae8d5 0%, #f1d4b6 100%);
 }
 @media (min-width: 1024px) {
   #prices .lg\:col-span-4 {

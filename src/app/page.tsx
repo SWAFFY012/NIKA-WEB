@@ -1,12 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SERVICE_CATEGORIES, ServiceItem } from "@/data/salon";
-import { About } from "@/components/EditorialShowcase";
+import { Preloader } from "@/components/Preloader";
 import { Hero } from "@/components/Hero";
 import { EditorialShowcase } from "@/components/EditorialShowcase";
-import { PriceSection } from "@/components/PriceSection";
-import { GallerySection } from "@/components/GallerySection";
+import { CasesCarouselSection } from "@/components/CasesCarouselSection";
 import { ReviewsMarquee } from "@/components/ReviewsMarquee";
 import { BookingSection } from "@/components/BookingSection";
 import { ContactsFooter } from "@/components/ContactsFooter";
@@ -19,47 +18,42 @@ export default function HomePage() {
     SERVICE_CATEGORIES[0].items[0]
   );
 
+  // Preselect category/service if navigated from a direction page (?category=...&service=...)
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const catParam = params.get("category");
+    const svcParam = params.get("service");
+    if (!catParam) return;
+    const foundCat = SERVICE_CATEGORIES.find((c) => c.id === catParam);
+    if (foundCat) {
+      setActiveCategoryId(foundCat.id);
+      const foundSvc =
+        foundCat.items.find((i) => i.id === svcParam) ?? foundCat.items[0];
+      if (foundSvc) setSelectedService(foundSvc);
+    }
+  }, []);
+
   function scrollToSection(id: string) {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "auto" });
-  }
-
-  function handleSelectDirection(categoryId: string) {
-    setActiveCategoryId(categoryId);
-    const cat = SERVICE_CATEGORIES.find((c) => c.id === categoryId);
-    if (cat?.items[0]) setSelectedService(cat.items[0]);
-    scrollToSection("prices");
-  }
-
-  function handlePickService(categoryId: string, service: ServiceItem) {
-    setActiveCategoryId(categoryId);
-    setSelectedService(service);
-    scrollToSection("booking");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
   }
 
   return (
-    <main>
-      <Hero onBookClick={() => scrollToSection("booking")} />
-      <EditorialShowcase onSelectCategory={handleSelectDirection} />
-      <PriceSection
-        activeCategoryId={activeCategoryId}
-        onCategoryChange={(id) => {
-          setActiveCategoryId(id);
-          const cat = SERVICE_CATEGORIES.find((c) => c.id === id);
-          if (cat?.items[0]) setSelectedService(cat.items[0]);
-        }}
-        onPickService={handlePickService}
-      />
-      <About />
-      <GallerySection onChoose={handleSelectDirection} />
-      <ReviewsMarquee />
-      <BookingSection
-        selectedCategoryId={activeCategoryId}
-        selectedService={selectedService}
-        onSelectCategory={setActiveCategoryId}
-        onSelectService={setSelectedService}
-      />
-      <ContactsFooter onBookClick={() => scrollToSection("booking")} />
-    </main>
+    <>
+      <Preloader />
+      <main>
+        <Hero onBookClick={() => scrollToSection("booking")} />
+        <EditorialShowcase />
+        <CasesCarouselSection />
+        <ReviewsMarquee />
+        <BookingSection
+          selectedCategoryId={activeCategoryId}
+          selectedService={selectedService}
+          onSelectCategory={setActiveCategoryId}
+          onSelectService={setSelectedService}
+        />
+        <ContactsFooter onBookClick={() => scrollToSection("booking")} />
+      </main>
+    </>
   );
 }

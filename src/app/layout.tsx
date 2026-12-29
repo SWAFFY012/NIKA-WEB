@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./fonts.css";
 import "./globals.css";
 import "./studio.css";
+import { DarkGradientBg } from "@/components/ui/elegant-dark-pattern";
+import { PageTransitionOverlay } from "@/components/PageTransitionOverlay";
 
 export const metadata: Metadata = {
   title: "Ника — салон красоты на Кастанаевской | Онлайн-запись",
@@ -16,8 +18,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru" className="scroll-smooth">
-      <body className="bg-[var(--surface-cream)] text-[var(--ink-primary)] font-sans antialiased selection:bg-[var(--accent-gold)]/25 selection:text-[var(--ink-primary)] overflow-x-hidden">
-        {children}
+      <body className="bg-[#0f1c17] text-[#FAF4E9] font-sans antialiased selection:bg-[var(--accent-gold)]/25 selection:text-[#FAF4E9] overflow-x-hidden">
+        <div id="nika-page-root">
+          <DarkGradientBg>{children}</DarkGradientBg>
+        </div>
+        <PageTransitionOverlay />
       </body>
     </html>
   );
