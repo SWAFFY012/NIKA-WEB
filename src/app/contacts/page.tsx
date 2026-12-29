@@ -356,7 +356,7 @@ export default function ContactsPage() {
               exit={{ opacity: 0, y: 14, scale: 0.97 }}
               transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="glass-popover relative w-full max-w-xl rounded-[28px] p-6 sm:p-8 text-[#FAF4E9] my-auto"
+              className="glass-popover relative w-full max-w-[360px] sm:max-w-xl rounded-2xl sm:rounded-[28px] p-4 sm:p-8 text-[#FAF4E9] my-auto"
               role="dialog"
               aria-modal="true"
               aria-label="Онлайн-запись в салон Ника"

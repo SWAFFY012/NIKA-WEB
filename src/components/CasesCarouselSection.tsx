@@ -94,11 +94,11 @@ export function CasesCarouselSection() {
   return (
     <section
       id="cases"
-      className="section-cream block-space overflow-hidden"
+      className="section-cream py-6 md:py-16 overflow-hidden"
     >
-      <div className="wrap text-center mb-6 md:mb-8">
+      <div className="wrap text-center mb-1 md:mb-6">
         <Reveal delay={0} y={18}>
-          <p className="text-xs font-medium tracking-[0.2em] uppercase text-[var(--ink-muted)] mb-3">
+          <p className="text-[11px] md:text-xs font-medium tracking-[0.2em] uppercase text-[var(--ink-muted)] mb-1.5 md:mb-3">
             Работы мастеров
           </p>
         </Reveal>
@@ -112,24 +112,20 @@ export function CasesCarouselSection() {
           Кейсы студии «Ника»
         </BlurReveal>
         <Reveal delay={0.18} y={20}>
-          <p className="intro !mb-0 !mt-4">
+          <p className="intro !mb-0 !mt-2 md:!mt-4">
             Листайте объёмное кольцо вручную или нажмите на кадр, чтобы
             рассмотреть работу ближе.
           </p>
         </Reveal>
       </div>
 
-      {/* Massive 3D bendable cylinder carousel bleeding slightly past both viewport edges */}
+      {/* Massive 3D bendable cylinder carousel bleeding past both viewport edges */}
       <motion.div
         initial={{ opacity: 0, x: -72 }}
         whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 1.05, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-        style={{
-          width: "100%",
-          height: "620px",
-          position: "relative",
-        }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.95, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+        className="relative -mx-8 w-[calc(100%+4rem)] md:mx-0 md:w-full h-[430px] md:h-[620px]"
       >
         <CircularCarousel
           items={CASE_ITEMS}
@@ -160,7 +156,7 @@ export function CasesCarouselSection() {
         />
       </motion.div>
 
-      <Reveal delay={0.15} y={18} className="wrap text-center mt-8">
+      <Reveal delay={0.12} y={16} className="wrap text-center mt-1 md:mt-6">
         <Link
           href="/gallery"
           className="inline-flex items-center gap-2.5 rounded-full border border-[#e5ccaa]/30 bg-white/[0.06] backdrop-blur-md px-7 py-3.5 text-sm font-semibold text-[#FAF4E9] transition-colors hover:bg-white/[0.14] hover:border-[#e5ccaa]/60"

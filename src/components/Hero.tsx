@@ -38,23 +38,14 @@ export function Hero({ onBookClick }: { onBookClick: () => void }) {
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [introDone, setIntroDone] = useState(false);
-  const [isDesktop, setIsDesktop] = useState<boolean | null>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    const mqDesktop = window.matchMedia("(min-width: 701px)");
     const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => {
-      setIsDesktop(mqDesktop.matches);
-      setReducedMotion(mqMotion.matches);
-    };
+    const sync = () => setReducedMotion(mqMotion.matches);
     sync();
-    mqDesktop.addEventListener("change", sync);
     mqMotion.addEventListener("change", sync);
-    return () => {
-      mqDesktop.removeEventListener("change", sync);
-      mqMotion.removeEventListener("change", sync);
-    };
+    return () => mqMotion.removeEventListener("change", sync);
   }, []);
 
   useEffect(() => {
@@ -122,7 +113,7 @@ export function Hero({ onBookClick }: { onBookClick: () => void }) {
       </header>
 
       <section id="hero">
-        {!reducedMotion && isDesktop === true ? (
+        {!reducedMotion && (
           <>
             {/* Seamless looping background (Clip 2: miniature Santas working on face) */}
             <video
@@ -155,18 +146,7 @@ export function Hero({ onBookClick }: { onBookClick: () => void }) {
               }}
             />
           </>
-        ) : !reducedMotion && isDesktop === false ? (
-          <video
-            className="hero-video"
-            aria-hidden="true"
-            muted
-            autoPlay
-            loop
-            playsInline
-            poster="/video/nika-mobile.jpg"
-            src="/video/nika-mobile.mp4"
-          />
-        ) : null}
+        )}
         <div className="wrap hero-inner">
           <Reveal inView={false} delay={0.15} duration={0.85} y={18}>
             <span className="hero-eyebrow">

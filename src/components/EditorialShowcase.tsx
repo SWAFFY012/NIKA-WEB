@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { SERVICE_CATEGORIES } from "@/data/salon";
 import { PopupCards } from "@/components/ui/popup-cards";
@@ -94,13 +96,57 @@ export function EditorialShowcase() {
           </Reveal>
         </div>
 
-        {/* 4 wide direction cards in 2 rows x 2 columns with PopupCards 3D stand-up entrance */}
+        {/* Mobile: crisp 2-column compact grid (2 cards side-by-side, zero stretch/3D glitch) */}
+        <div className="grid grid-cols-2 gap-3 md:hidden">
+          {SERVICE_CATEGORIES.map((cat) => {
+            const minPrice = Math.min(...cat.items.map((item) => item.price));
+            const cover =
+              DIRECTION_SCENES[cat.id]?.[0]?.src ?? "/images/hair-art.jpg";
+            return (
+              <Link
+                key={cat.id}
+                href={`/directions/${cat.id}`}
+                className="group relative flex flex-col justify-end overflow-hidden rounded-2xl border border-[#e5ccaa]/22 bg-[#162721] aspect-[3/4] p-3"
+              >
+                <img
+                  src={cover}
+                  alt={cat.title}
+                  className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-500 group-active:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(15,28,23,0.18) 0%, rgba(15,28,23,0.12) 40%, rgba(15,28,23,0.86) 82%, rgba(15,28,23,0.96) 100%)",
+                  }}
+                />
+                <div className="relative z-10 flex flex-col gap-1">
+                  <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#e5ccaa]">
+                    {DIRECTION_EYEBROWS[cat.id] ?? cat.shortTitle}
+                  </span>
+                  <h3 className="font-display text-[17px] leading-[1.12] font-semibold text-[#FAF4E9]">
+                    {cat.title}
+                  </h3>
+                  <div className="mt-1 flex items-center justify-between text-[11px] text-[#FAF4E9]/82">
+                    <span>от {minPrice.toLocaleString("ru-RU")} ₽</span>
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-[#e5ccaa]/35 bg-white/10 text-[#e5ccaa]">
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* Desktop: 4 wide direction cards in 2x2 with PopupCards 3D stand-up entrance */}
         <PopupCards
           order="center"
           bounce={0.8}
           angle={106}
           dim={0.5}
-          className="relative grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-7"
+          className="relative hidden md:grid md:grid-cols-2 lg:gap-7 gap-6"
         >
           <FloorGlow />
           {SERVICE_CATEGORIES.map((cat) => {

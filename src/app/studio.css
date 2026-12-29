@@ -136,8 +136,7 @@ body {
   pointer-events: none;
 }
 
-.topbar.solid,
-.topbar .shown {
+.topbar.solid {
   padding: 13px 0;
   background: rgba(229, 204, 170, 0.22);
   color: #faf4e9;
@@ -516,34 +515,116 @@ body {
     align-items: center;
     justify-content: center;
   }
-  .topbar .shown {
+  .topbar nav.shown {
     display: grid;
     position: absolute;
-    inset: 78px 0 auto;
-    padding: 24px 32px;
-    gap: 18px;
+    inset: 100% 0 auto;
+    padding: 20px 24px 26px;
+    gap: 16px;
+    background: #0f1c17;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-top: 1px solid rgba(229, 204, 170, 0.16);
+    border-bottom: 1px solid rgba(229, 204, 170, 0.28);
+    box-shadow: 0 22px 48px rgba(4, 10, 8, 0.72);
+    z-index: 60;
+  }
+  .topbar nav.shown a {
+    font-size: 18px;
+    padding-block: 8px;
+    border-bottom: 1px solid rgba(250, 244, 233, 0.08);
+  }
+  .topbar nav.shown a:last-child {
+    border-bottom: 0;
   }
 }
 
 @media (max-width: 700px) {
   .wrap {
-    padding-inline: 20px;
+    padding-inline: 16px;
+  }
+  .topbar {
+    padding: 12px 0;
+  }
+  .topbar.solid {
+    background: #0f1c17;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: 1px solid rgba(229, 204, 170, 0.24);
+  }
+  .wordmark {
+    font-size: 32px;
+  }
+  .wordmark small {
+    font-size: 12.5px;
+    margin-top: 2px;
   }
   #hero {
-    padding: calc(86vw + 68px) 0 156px;
-    background: #0f1c17 url(/video/nika-mobile.jpg) center 68px / 100% auto no-repeat;
+    min-height: 100svh;
+    padding: calc(64vw + 68px) 0 48px;
+    background: #0f1c17 url(/video/nika-desktop.jpg) 68% 68px / cover no-repeat;
     align-items: flex-start;
   }
   .hero-video {
-    top: 68px;
-    height: auto;
+    top: 64px;
+    height: 76vw;
+    object-fit: cover;
+    object-position: 64% top;
   }
   #hero::before {
-    background: linear-gradient(transparent calc(66vw + 68px), #0f1c17 calc(91vw + 68px));
+    background: linear-gradient(
+      to bottom,
+      rgba(15, 28, 23, 0.14) 0%,
+      rgba(15, 28, 23, 0.1) calc(46vw + 50px),
+      rgba(15, 28, 23, 0.88) calc(70vw + 56px),
+      #0f1c17 calc(80vw + 64px)
+    );
+  }
+  #hero::after {
+    height: 80px;
+  }
+  #hero h1 {
+    font-size: clamp(40px, 11.5vw, 56px);
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+  .hero-points {
+    margin-top: 18px;
+    gap: 9px;
+  }
+  .hero-point {
+    font-size: 13.5px;
+    line-height: 1.4;
+    gap: 10px;
+  }
+  .actions {
+    margin-top: 22px;
+    gap: 10px;
   }
   .btn-book-static,
   .btn-outline-static {
-    padding: 14px 24px;
-    font-size: 14.5px;
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+  .block-space {
+    padding-block: 36px;
+  }
+  .section-cream {
+    border-top: 1px solid rgba(229, 204, 170, 0.12);
+  }
+  #booking {
+    padding-top: 36px;
+    padding-bottom: 40px;
+    border-top: 1px solid rgba(229, 204, 170, 0.12);
+  }
+  .headline {
+    font-size: clamp(28px, 7.6vw, 38px);
+  }
+  .intro {
+    font-size: 13.5px;
+    margin: 10px auto 22px;
+    line-height: 1.5;
   }
 }

@@ -222,7 +222,7 @@ export function BookingSection({
           <Reveal delay={0.16} y={24} className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="glass-card space-y-5 rounded-[28px] p-5 sm:p-7 overflow-hidden"
+              className="glass-card space-y-3 sm:space-y-5 rounded-2xl sm:rounded-[28px] p-4 sm:p-7 overflow-hidden"
             >
               <AnimatePresence mode="wait">
                 {submitted ? (
@@ -323,14 +323,14 @@ export function BookingSection({
                     animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
                     exit={{ opacity: 0, filter: "blur(14px)", scale: 0.96, y: -12 }}
                     transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                    className="space-y-5"
+                    className="space-y-3.5 sm:space-y-5"
                   >
                   {/* Step 1: Category & Custom Gorilla Glass Service Dropdown */}
                   <div>
-                    <label className="block text-xs font-medium uppercase tracking-[0.14em] text-[#e5ccaa] mb-3">
+                    <label className="block text-[11px] sm:text-xs font-medium uppercase tracking-[0.14em] text-[#e5ccaa] mb-2 sm:mb-3">
                       1. Направление и услуга
                     </label>
-                    <div className="flex flex-wrap gap-2 mb-4">
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-2.5 sm:mb-4">
                       {SERVICE_CATEGORIES.map((cat) => (
                         <button
                           key={cat.id}
@@ -341,7 +341,7 @@ export function BookingSection({
                             setServiceOpen(false);
                           }}
                           className={cn(
-                            "cursor-pointer px-4 py-2 rounded-full text-xs sm:text-sm font-medium border backdrop-blur-md transition-all",
+                            "cursor-pointer px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11.5px] sm:text-sm font-medium border backdrop-blur-md transition-all",
                             cat.id === activeCategory.id
                               ? "bg-[#e5ccaa] text-[#1c2c27] border-[#e5ccaa] shadow-[0_6px_18px_rgba(229,204,170,0.22)]"
                               : "bg-white/[0.06] text-[#F6F1E9]/85 border-white/15 hover:bg-white/[0.12] hover:border-white/30"
@@ -360,7 +360,7 @@ export function BookingSection({
                         aria-expanded={serviceOpen}
                         onClick={() => setServiceOpen((prev) => !prev)}
                         className={cn(
-                          "cursor-pointer w-full flex items-center justify-between gap-3 rounded-2xl bg-white/[0.06] backdrop-blur-md border px-4 py-3.5 text-left text-sm sm:text-base text-[#FAF4E9] transition-all",
+                          "cursor-pointer w-full flex items-center justify-between gap-2 rounded-xl sm:rounded-2xl bg-white/[0.06] backdrop-blur-md border px-3.5 sm:px-4 py-2.5 sm:py-3.5 text-left text-xs sm:text-base text-[#FAF4E9] transition-all",
                           serviceOpen
                             ? "border-[#e5ccaa]/75 bg-white/[0.1] shadow-[0_0_0_1px_rgba(229,204,170,0.25)]"
                             : "border-white/18 hover:border-white/35"
@@ -436,10 +436,10 @@ export function BookingSection({
 
                   {/* Step 2: Date & Time */}
                   <div>
-                    <label className="block text-xs font-medium uppercase tracking-[0.14em] text-[#e5ccaa] mb-3">
+                    <label className="block text-[11px] sm:text-xs font-medium uppercase tracking-[0.14em] text-[#e5ccaa] mb-2 sm:mb-3">
                       2. Дата и время визита
                     </label>
-                    <div className="flex gap-2 overflow-x-auto pb-2">
+                    <div className="flex gap-1.5 sm:gap-2 overflow-x-auto pb-1.5 sm:pb-2">
                       {days.map((d) => {
                         const active = d.value === date;
                         return (
@@ -448,32 +448,32 @@ export function BookingSection({
                             type="button"
                             onClick={() => setDate(d.value)}
                             className={cn(
-                              "cursor-pointer shrink-0 min-w-[76px] rounded-2xl border px-3 py-2.5 text-center backdrop-blur-md transition-all",
+                              "cursor-pointer shrink-0 min-w-[54px] sm:min-w-[76px] rounded-xl sm:rounded-2xl border px-2 sm:px-3 py-1.5 sm:py-2.5 text-center backdrop-blur-md transition-all",
                               active
                                 ? "bg-[#e5ccaa] text-[#14221d] border-[#e5ccaa]"
                                 : "bg-white/[0.05] text-[#F6F1E9]/85 border-white/15 hover:bg-white/[0.1]"
                             )}
                           >
-                            <div className="text-[11px] opacity-75 capitalize">
+                            <div className="text-[10px] sm:text-[11px] opacity-75 capitalize">
                               {d.weekday}
                             </div>
-                            <div className="font-display text-2xl leading-none my-1">
+                            <div className="font-display text-lg sm:text-2xl leading-none my-0.5 sm:my-1">
                               {d.dayNum}
                             </div>
-                            <div className="text-[11px] opacity-75">{d.month}</div>
+                            <div className="text-[10px] sm:text-[11px] opacity-75">{d.month}</div>
                           </button>
                         );
                       })}
                     </div>
 
-                    <div className="mt-3 grid grid-cols-3 sm:grid-cols-5 gap-2">
+                    <div className="mt-2 sm:mt-3 grid grid-cols-4 sm:grid-cols-5 gap-1.5 sm:gap-2">
                       {TIME_SLOTS.map((slot) => (
                         <button
                           key={slot}
                           type="button"
                           onClick={() => setTime(slot)}
                           className={cn(
-                            "cursor-pointer py-2 rounded-xl text-xs sm:text-sm font-medium border backdrop-blur-md transition-colors",
+                            "cursor-pointer py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-sm font-medium border backdrop-blur-md transition-colors",
                             time === slot
                               ? "bg-[#e5ccaa] text-[#172e28] border-[#e5ccaa]"
                               : "bg-white/[0.05] text-[#F6F1E9]/85 border-white/15 hover:bg-white/[0.1]"
@@ -487,17 +487,17 @@ export function BookingSection({
 
                   {/* Step 3: Contact */}
                   <div>
-                    <label className="block text-xs font-medium uppercase tracking-[0.14em] text-[#e5ccaa] mb-3">
+                    <label className="block text-[11px] sm:text-xs font-medium uppercase tracking-[0.14em] text-[#e5ccaa] mb-2 sm:mb-3">
                       3. Ваши контакты
                     </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
                       <input
                         type="text"
                         required
                         placeholder="Ваше имя"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full rounded-2xl bg-white/[0.06] border border-white/18 px-4 py-3.5 text-sm text-[#F6F1E9] placeholder:text-[#F6F1E9]/45 focus:outline-none focus:border-[#e5ccaa]/75 transition-colors"
+                        className="w-full rounded-xl sm:rounded-2xl bg-white/[0.06] border border-white/18 px-3.5 sm:px-4 py-2.5 sm:py-3.5 text-sm text-[#F6F1E9] placeholder:text-[#F6F1E9]/45 focus:outline-none focus:border-[#e5ccaa]/75 transition-colors"
                       />
                       <input
                         type="tel"
@@ -505,7 +505,7 @@ export function BookingSection({
                         placeholder="+7 (999) 123-45-67"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        className="w-full rounded-2xl bg-white/[0.06] border border-white/18 px-4 py-3.5 text-sm text-[#F6F1E9] placeholder:text-[#F6F1E9]/45 focus:outline-none focus:border-[#e5ccaa]/75 transition-colors"
+                        className="w-full rounded-xl sm:rounded-2xl bg-white/[0.06] border border-white/18 px-3.5 sm:px-4 py-2.5 sm:py-3.5 text-sm text-[#F6F1E9] placeholder:text-[#F6F1E9]/45 focus:outline-none focus:border-[#e5ccaa]/75 transition-colors"
                       />
                     </div>
                     <input
@@ -513,12 +513,12 @@ export function BookingSection({
                       placeholder="Пожелания к мастеру или услуге (необязательно)"
                       value={comment}
                       onChange={(e) => setComment(e.target.value)}
-                      className="mt-3 w-full rounded-2xl bg-white/[0.06] border border-white/18 px-4 py-3.5 text-sm text-[#F6F1E9] placeholder:text-[#F6F1E9]/45 focus:outline-none focus:border-[#e5ccaa]/75 transition-colors"
+                      className="mt-2 sm:mt-3 w-full rounded-xl sm:rounded-2xl bg-white/[0.06] border border-white/18 px-3.5 sm:px-4 py-2.5 sm:py-3.5 text-sm text-[#F6F1E9] placeholder:text-[#F6F1E9]/45 focus:outline-none focus:border-[#e5ccaa]/75 transition-colors"
                     />
                   </div>
 
                   {error && (
-                    <p className="text-sm text-rose-200 bg-rose-950/60 border border-rose-400/30 rounded-xl px-4 py-2.5">
+                    <p className="text-xs sm:text-sm text-rose-200 bg-rose-950/60 border border-rose-400/30 rounded-xl px-3.5 py-2">
                       {error}
                     </p>
                   )}
@@ -526,7 +526,7 @@ export function BookingSection({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="cursor-pointer w-full rounded-full bg-[#e5ccaa] text-[#1c2c27] py-4 text-base font-semibold transition-colors hover:bg-[#eed9be] disabled:opacity-60"
+                    className="cursor-pointer w-full rounded-full bg-[#e5ccaa] text-[#1c2c27] py-3 sm:py-4 text-sm sm:text-base font-semibold transition-colors hover:bg-[#eed9be] disabled:opacity-60"
                   >
                     {submitting
                       ? "Отправляем запись..."

@@ -490,7 +490,7 @@ export function DirectionPageTemplate({
               exit={{ opacity: 0, y: 14, scale: 0.97 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="glass-popover relative w-full max-w-xl rounded-[28px] p-6 sm:p-8 text-[#FAF4E9] my-auto"
+              className="glass-popover relative w-full max-w-[360px] sm:max-w-xl rounded-2xl sm:rounded-[28px] p-4 sm:p-8 text-[#FAF4E9] my-auto"
               role="dialog"
               aria-modal="true"
               aria-label={`Онлайн-запись: ${modalService.name}`}
@@ -499,7 +499,7 @@ export function DirectionPageTemplate({
                 type="button"
                 aria-label="Закрыть окно записи"
                 onClick={() => setModalOpen(false)}
-                className="cursor-pointer absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#FAF4E9] transition-colors hover:bg-white/20"
+                className="cursor-pointer absolute right-3.5 top-3.5 sm:right-5 sm:top-5 flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-[#FAF4E9] transition-colors hover:bg-white/20"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -539,15 +539,15 @@ export function DirectionPageTemplate({
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <div className="pr-10">
-                    <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#e5ccaa] mb-1">
+                <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-5">
+                  <div className="pr-8 sm:pr-10">
+                    <p className="text-[10px] sm:text-xs font-medium uppercase tracking-[0.18em] text-[#e5ccaa] mb-0.5 sm:mb-1">
                       {category.title}
                     </p>
-                    <h3 className="font-display text-2xl sm:text-3xl leading-tight text-[#FAF4E9]">
+                    <h3 className="font-display text-xl sm:text-3xl leading-tight text-[#FAF4E9]">
                       {modalService.name}
                     </h3>
-                    <div className="mt-2 flex flex-wrap items-center gap-3 text-sm text-[#FAF4E9]/75">
+                    <div className="mt-1.5 sm:mt-2 flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs sm:text-sm text-[#FAF4E9]/75">
                       <span className="font-medium text-[#e5ccaa]">
                         {modalService.priceLabel}
                       </span>
@@ -563,10 +563,10 @@ export function DirectionPageTemplate({
                   </div>
 
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#e5ccaa] mb-2">
+                    <p className="text-[10.5px] sm:text-xs font-medium uppercase tracking-[0.14em] text-[#e5ccaa] mb-1.5 sm:mb-2">
                       Дата и время
                     </p>
-                    <div className="flex gap-2 overflow-x-auto pb-1.5">
+                    <div className="flex gap-1.5 sm:gap-2 overflow-x-auto pb-1">
                       {days.map((d) => {
                         const active = d.value === date;
                         return (
@@ -575,31 +575,31 @@ export function DirectionPageTemplate({
                             type="button"
                             onClick={() => setDate(d.value)}
                             className={cn(
-                              "cursor-pointer shrink-0 min-w-[66px] rounded-xl border px-2.5 py-2 text-center transition-colors",
+                              "cursor-pointer shrink-0 min-w-[50px] sm:min-w-[66px] rounded-xl border px-2 sm:px-2.5 py-1.5 sm:py-2 text-center transition-colors",
                               active
                                 ? "bg-[#FAF4E9] text-[#1c2c27] border-[#FAF4E9]"
                                 : "bg-white/[0.06] text-[#FAF4E9]/85 border-white/15 hover:bg-white/[0.12]"
                             )}
                           >
-                            <div className="text-[10px] opacity-75 capitalize">
+                            <div className="text-[9.5px] sm:text-[10px] opacity-75 capitalize">
                               {d.weekday}
                             </div>
-                            <div className="font-display text-xl leading-none my-0.5">
+                            <div className="font-display text-lg sm:text-xl leading-none my-0.5">
                               {d.dayNum}
                             </div>
-                            <div className="text-[10px] opacity-75">{d.month}</div>
+                            <div className="text-[9.5px] sm:text-[10px] opacity-75">{d.month}</div>
                           </button>
                         );
                       })}
                     </div>
-                    <div className="mt-2.5 grid grid-cols-4 sm:grid-cols-6 gap-1.5">
+                    <div className="mt-2 grid grid-cols-4 sm:grid-cols-6 gap-1.5">
                       {TIME_SLOTS.map((slot) => (
                         <button
                           key={slot}
                           type="button"
                           onClick={() => setTime(slot)}
                           className={cn(
-                            "cursor-pointer py-1.5 rounded-lg text-xs font-medium border transition-colors",
+                            "cursor-pointer py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs font-medium border transition-colors",
                             time === slot
                               ? "bg-[#e5ccaa] text-[#1c2c27] border-[#e5ccaa]"
                               : "bg-white/[0.06] text-[#FAF4E9]/85 border-white/15 hover:bg-white/[0.12]"
@@ -611,14 +611,14 @@ export function DirectionPageTemplate({
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
                     <input
                       type="text"
                       required
                       placeholder="Ваше имя"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full rounded-xl bg-white/[0.08] border border-white/20 px-4 py-3 text-sm text-[#FAF4E9] placeholder:text-[#FAF4E9]/45 focus:outline-none focus:border-[#e5ccaa]"
+                      className="w-full rounded-xl bg-white/[0.08] border border-white/20 px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm text-[#FAF4E9] placeholder:text-[#FAF4E9]/45 focus:outline-none focus:border-[#e5ccaa]"
                     />
                     <input
                       type="tel"
@@ -626,7 +626,7 @@ export function DirectionPageTemplate({
                       placeholder="+7 (999) 123-45-67"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full rounded-xl bg-white/[0.08] border border-white/20 px-4 py-3 text-sm text-[#FAF4E9] placeholder:text-[#FAF4E9]/45 focus:outline-none focus:border-[#e5ccaa]"
+                      className="w-full rounded-xl bg-white/[0.08] border border-white/20 px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm text-[#FAF4E9] placeholder:text-[#FAF4E9]/45 focus:outline-none focus:border-[#e5ccaa]"
                     />
                   </div>
 
@@ -635,7 +635,7 @@ export function DirectionPageTemplate({
                     placeholder="Комментарий или пожелание (необязательно)"
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
-                    className="w-full rounded-xl bg-white/[0.08] border border-white/20 px-4 py-3 text-sm text-[#FAF4E9] placeholder:text-[#FAF4E9]/45 focus:outline-none focus:border-[#e5ccaa]"
+                    className="w-full rounded-xl bg-white/[0.08] border border-white/20 px-3.5 sm:px-4 py-2.5 sm:py-3 text-sm text-[#FAF4E9] placeholder:text-[#FAF4E9]/45 focus:outline-none focus:border-[#e5ccaa]"
                   />
 
                   {error && (
@@ -647,7 +647,7 @@ export function DirectionPageTemplate({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="cursor-pointer w-full rounded-full bg-[#e5ccaa] py-3.5 text-sm sm:text-base font-semibold text-[#1c2c27] transition-colors hover:bg-[#eed9be] disabled:opacity-60"
+                    className="cursor-pointer w-full rounded-full bg-[#e5ccaa] py-2.5 sm:py-3.5 text-sm sm:text-base font-semibold text-[#1c2c27] transition-colors hover:bg-[#eed9be] disabled:opacity-60"
                   >
                     {submitting ? "Отправляем..." : "Подтвердить запись"}
                   </button>

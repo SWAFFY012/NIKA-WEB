@@ -8,26 +8,26 @@ import { Reveal } from "@/components/ui/reveal";
 
 function ReviewCard({ review }: { review: ReviewItem }) {
   return (
-    <article className="w-[310px] sm:w-[360px] shrink-0 rounded-3xl border border-[#e5ccaa]/45 p-6 flex flex-col justify-between gap-4 shadow-[0_14px_34px_-14px_rgba(4,10,8,0.45)]">
+    <article className="w-[46vw] min-w-[162px] max-w-[198px] sm:w-[360px] sm:max-w-none shrink-0 rounded-2xl sm:rounded-3xl border border-[#e5ccaa]/45 p-3 sm:p-6 flex flex-col justify-between gap-2.5 sm:gap-4 shadow-[0_14px_34px_-14px_rgba(4,10,8,0.45)]">
       <div>
-        <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="flex items-center justify-between gap-1.5 mb-2 sm:mb-3">
           <div className="flex items-center gap-0.5 text-[#c07135]">
             {Array.from({ length: review.rating }).map((_, i) => (
-              <Star key={i} className="w-3.5 h-3.5 fill-current" />
+              <Star key={i} className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 fill-current" />
             ))}
           </div>
-          <span className="text-xs font-medium text-[#5c4a38]/80">{review.date}</span>
+          <span className="text-[10px] sm:text-xs font-medium text-[#5c4a38]/80 truncate">{review.date}</span>
         </div>
-        <p className="text-sm text-[#1c2b24] leading-relaxed font-medium">
+        <p className="text-[11.5px] sm:text-sm text-[#1c2b24] leading-[1.4] sm:leading-relaxed font-medium line-clamp-4 sm:line-clamp-none">
           «{review.text}»
         </p>
       </div>
 
-      <div className="pt-3 border-t border-[#1c2b24]/12 flex items-center justify-between gap-2">
-        <span className="text-sm font-semibold text-[#162620]">
+      <div className="pt-2 sm:pt-3 border-t border-[#1c2b24]/12 flex items-center justify-between gap-1.5">
+        <span className="text-[11px] sm:text-sm font-semibold text-[#162620] truncate">
           {review.author}
         </span>
-        <span className="text-xs font-medium text-[#7c5331] truncate max-w-[175px]">
+        <span className="text-[10px] sm:text-xs font-medium text-[#7c5331] truncate max-w-[82px] sm:max-w-[175px]">
           {review.service}
         </span>
       </div>
@@ -71,10 +71,7 @@ export function ReviewsMarquee() {
       id="reviews"
       className="section-cream block-space overflow-hidden"
     >
-      <div
-        className="wrap flex flex-col md:flex-row md:items-end justify-between gap-6"
-        style={{ marginBottom: 56 }}
-      >
+      <div className="wrap flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-6 mb-7 md:mb-14">
         <div>
           <Reveal delay={0} y={16}>
             <p className="text-xs font-medium tracking-[0.2em] uppercase text-[var(--ink-muted)] mb-3">
@@ -105,12 +102,12 @@ export function ReviewsMarquee() {
         </Reveal>
       </div>
 
-      {/* 3-row independent marquee: rows 1 & 3 move left→right, row 2 moves right→left */}
-      <div className="relative flex flex-col gap-5">
+      {/* 2 rows on mobile (opposite directions), 3 rows on desktop */}
+      <div className="relative flex flex-col gap-3 sm:gap-5">
         {rows.map((row) => (
           <div
             key={row.id}
-            className="review-row relative w-full overflow-hidden"
+            className={`review-row relative w-full overflow-hidden ${row.id === 2 ? "hidden md:block" : ""}`}
             data-paused={pausedRow === row.id ? "true" : "false"}
             onMouseEnter={() => setPausedRow(row.id)}
             onMouseLeave={() => setPausedRow((prev) => (prev === row.id ? null : prev))}
@@ -118,7 +115,7 @@ export function ReviewsMarquee() {
             onTouchEnd={() => setPausedRow((prev) => (prev === row.id ? null : prev))}
             onTouchCancel={() => setPausedRow((prev) => (prev === row.id ? null : prev))}
           >
-            <div className={`${row.directionClass} flex gap-5 pr-5`}>
+            <div className={`${row.directionClass} flex gap-3 sm:gap-5 pr-3 sm:pr-5`}>
               {row.items.map((r, i) => (
                 <ReviewCard key={`row-${row.id}-${r.id}-${i}`} review={r} />
               ))}
