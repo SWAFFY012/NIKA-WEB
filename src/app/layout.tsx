@@ -9,6 +9,13 @@ export const metadata: Metadata = {
   title: "Ника — салон красоты на Кастанаевской | Онлайн-запись",
   description:
     "Салон красоты «Ника» у метро Пионерская (Кастанаевская 54к3, ТЦ Давыдково). Стрижки, окрашивание, маникюр, педикюр, косметология, брови. Рейтинг 5.0 на Яндекс Картах.",
+  icons: {
+    icon: [
+      { url: "/favicon.png", sizes: "64x64", type: "image/png" },
+      { url: "/icon.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/apple-icon.png",
+  },
 };
 
 export default function RootLayout({
